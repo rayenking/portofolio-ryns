@@ -10,7 +10,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and Framer Motion.
 |---|---|---|
 | Hero | `components/Hero.tsx` | Name, tagline, current focus, interactive pixel globe (`PixelGlobe.tsx`) |
 | About | `components/About.tsx` | Bio, stats, "Now" card |
-| Featured | `components/Featured.tsx` | Case studies: Rynamic, DroidBeam, WhaRa |
+| Featured | `components/Featured.tsx` | Case studies: Nabooth, Rynamic, DroidBeam, WhaRa |
 | Work | `components/Projects.tsx` | Grid of other projects |
 | Toolkit | `components/Stack.tsx` | Tech stack + marquee |
 | Contact | `components/Contact.tsx` | Email, socials, footer |

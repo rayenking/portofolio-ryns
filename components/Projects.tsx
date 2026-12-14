@@ -28,17 +28,6 @@ const projects: Project[] = [
     category: "Desktop App",
   },
   {
-    name: "Nabooth",
-    description:
-      "Digital photobooth SaaS for events: tablet booth, phone-as-camera pairing, branded templates, instant share via QR / WhatsApp / email, and a desktop Print Agent.",
-    stack: ["Next.js", "Go", "PostgreSQL"],
-    url: "https://nabooth.id/en",
-    live: "https://nabooth.id/en",
-    language: "Go",
-    year: "2026",
-    category: "SaaS · Live",
-  },
-  {
     name: "LPK NSISCHOOL",
     description:
       "Landing page for an Indonesian vocational training institution sending workers to Japan. Trilingual (EN/JP/ID), gallery, news, FAQ, contact form.",
@@ -48,6 +37,16 @@ const projects: Project[] = [
     language: "TypeScript",
     year: "2025",
     category: "Client Work",
+  },
+  {
+    name: "ryns-code-mcp",
+    description:
+      "Go MCP server that lets an AI assistant work on your Linux or macOS machine — files, shell, processes, git, and desktop control.",
+    stack: ["Go", "MCP", "Automation"],
+    url: "https://github.com/rayenking/ryns-code-mcp",
+    language: "Go",
+    year: "2026",
+    category: "AI Tooling",
   },
   {
     name: "discord-mcp",
@@ -146,7 +145,7 @@ export function Projects() {
           className="mt-12 flex items-center justify-between border-t border-foreground/10 pt-8"
         >
           <p className="text-xs text-muted">
-            + {PUBLIC_REPOS - projects.length - 3} more public repos on GitHub
+            + {PUBLIC_REPOS - projects.length - 4} more public repos on GitHub
           </p>
           <a
             href="https://github.com/rayenking"

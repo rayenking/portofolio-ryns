@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Webhook, Wifi, Palette } from "lucide-react";
+import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Camera, Share2, Printer, Webhook, Wifi, Palette } from "lucide-react";
 
 type FeaturedProject = {
   num: string;
@@ -27,6 +27,41 @@ type FeaturedProject = {
 const projects: FeaturedProject[] = [
   {
     num: "01",
+    badge: "SaaS · Live",
+    icon: "n",
+    name: "Nabooth",
+    tagline: "Main Product",
+    description:
+      "A digital photobooth SaaS for events — run a pro booth on a tablet with templates, guest sessions, phone-as-camera pairing, and instant share via QR, WhatsApp, or email.",
+    caseStudy: {
+      heading: (
+        <>
+          A pro photobooth, <span className="italic">minus the cable chaos</span>.
+        </>
+      ),
+      body: "Built for booth operators, brands, and venues who need the same polished setup at every event. Tablet booth flow (welcome → capture → strip), a phone that streams as the booth camera, branded templates on Pro, and a desktop Print Agent that bridges USB printers. Free to start, Pro billing via Tripay.",
+    },
+    stack: ["Next.js", "Go", "PostgreSQL", "LiveKit", "Cloudflare R2", "Tauri"],
+    features: [
+      { icon: Camera, label: "Tablet Booth", desc: "Welcome → capture → strip, guest sessions" },
+      { icon: Smartphone, label: "Phone as Camera", desc: "Pair via QR, live stream to the booth" },
+      { icon: Share2, label: "Instant Share", desc: "QR, WhatsApp, and email links" },
+      { icon: Printer, label: "Print Agent", desc: "Tauri desktop bridge for USB printers" },
+    ],
+    cta: {
+      primary: { label: "Try it live", href: "https://nabooth.id/en" },
+      secondary: { label: "Pricing", href: "https://nabooth.id/en/pricing" },
+    },
+    mock: "carousel",
+    shots: [
+      { src: "/nabooth-1.png", label: "Home" },
+      { src: "/nabooth-2.png", label: "Pricing" },
+      { src: "/nabooth-3.png", label: "About" },
+    ],
+    tint: "from-pink-500/10 to-rose-500/10",
+  },
+  {
+    num: "02",
     badge: "Open Source · MIT · New",
     icon: "r",
     name: "Rynamic",
@@ -55,7 +90,7 @@ const projects: FeaturedProject[] = [
     tint: "from-sky-500/10 to-indigo-500/10",
   },
   {
-    num: "02",
+    num: "03",
     badge: "Open Source · Self-hosted",
     icon: "d",
     name: "DroidBeam",
@@ -89,7 +124,7 @@ const projects: FeaturedProject[] = [
     tint: "from-teal-500/10 to-emerald-500/10",
   },
   {
-    num: "03",
+    num: "04",
     badge: "Open Source · macOS",
     icon: "w",
     name: "WhaRa",
