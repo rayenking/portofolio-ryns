@@ -9,6 +9,8 @@ type FeaturedProject = {
   num: string;
   badge: string;
   icon: string;
+  /** optional logo in /public; falls back to the `icon` letter */
+  logo?: { src: string; className?: string };
   name: string;
   tagline: string;
   description: string;
@@ -29,6 +31,7 @@ const projects: FeaturedProject[] = [
     num: "01",
     badge: "SaaS · Live",
     icon: "n",
+    logo: { src: "/logos/nabooth.png", className: "rounded-full bg-white" },
     name: "Nabooth",
     tagline: "Main Product",
     description:
@@ -64,6 +67,7 @@ const projects: FeaturedProject[] = [
     num: "02",
     badge: "Open Source · MIT · New",
     icon: "r",
+    logo: { src: "/logos/rynamic.png", className: "scale-[1.2]" },
     name: "Rynamic",
     tagline: "Latest",
     description:
@@ -93,6 +97,7 @@ const projects: FeaturedProject[] = [
     num: "03",
     badge: "Open Source · Self-hosted",
     icon: "d",
+    logo: { src: "/logos/droidbeam.png", className: "scale-[1.2]" },
     name: "DroidBeam",
     tagline: "Infrastructure",
     description:
@@ -213,9 +218,21 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
           <div className="relative flex flex-col gap-8">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-foreground/10 bg-background font-serif text-lg italic">
-                  {project.icon}
-                </div>
+                {project.logo ? (
+                  <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl">
+                    <Image
+                      src={project.logo.src}
+                      alt={`${project.name} logo`}
+                      fill
+                      sizes="44px"
+                      className={`object-contain ${project.logo.className ?? ""}`}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-background font-serif text-lg italic">
+                    {project.icon}
+                  </div>
+                )}
                 <div>
                   <div className="font-mono text-xs tracking-wider text-muted uppercase">
                     {project.badge}
