@@ -17,9 +17,31 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "IrisX",
+    description:
+      "Cross-platform SSH client and connection manager — terminal with split panes, dual-pane SFTP, port forwarding, snippets, and OS keychain storage. A personal alternative to Termius.",
+    stack: ["Rust", "Tauri 2", "xterm.js"],
+    url: "https://github.com/rayenking/irisx",
+    language: "Rust",
+    stars: 2,
+    year: "2026",
+    category: "Desktop App",
+  },
+  {
+    name: "Nabooth",
+    description:
+      "Digital photobooth SaaS for events: tablet booth, phone-as-camera pairing, branded templates, instant share via QR / WhatsApp / email, and a desktop Print Agent.",
+    stack: ["Next.js", "Go", "PostgreSQL"],
+    url: "https://nabooth.id/en",
+    live: "https://nabooth.id/en",
+    language: "Go",
+    year: "2026",
+    category: "SaaS · Live",
+  },
+  {
     name: "LPK NSISCHOOL",
     description:
-      "Landing page for Indonesian vocational training institution sending workers to Japan. Trilingual (EN/JP/ID), gallery, news, FAQ, contact form.",
+      "Landing page for an Indonesian vocational training institution sending workers to Japan. Trilingual (EN/JP/ID), gallery, news, FAQ, contact form.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://lpknsischool.nsiia.co.id",
     live: "https://lpknsischool.nsiia.co.id",
@@ -28,35 +50,26 @@ const projects: Project[] = [
     category: "Client Work",
   },
   {
-    name: "whatsapperha",
-    description:
-      "WhatsApp bot library with hook-based architecture, written in TypeScript.",
-    stack: ["TypeScript", "Baileys", "Node.js"],
-    url: "https://github.com/rayenking/whatsapperha",
-    language: "TypeScript",
-    stars: 3,
-    year: "2025",
-    category: "Library",
-  },
-  {
-    name: "pembantu-ai",
-    description:
-      "Telegram AI bot built in Rust for the Devover ID community.",
-    stack: ["Rust", "Tokio", "Telegram API"],
-    url: "https://github.com/rayenking/pembantu-ai",
-    language: "Rust",
-    year: "2026",
-    category: "Bot",
-  },
-  {
     name: "discord-mcp",
     description:
       "Model Context Protocol server for Discord — bridging AI agents to Discord workspaces.",
     stack: ["TypeScript", "MCP", "Discord API"],
     url: "https://github.com/rayenking/discord-mcp",
     language: "TypeScript",
+    stars: 1,
     year: "2026",
-    category: "Infrastructure",
+    category: "AI Tooling",
+  },
+  {
+    name: "whatsapperha",
+    description:
+      "WhatsApp bot library with a hook-based architecture, written in TypeScript.",
+    stack: ["TypeScript", "Baileys", "Node.js"],
+    url: "https://github.com/rayenking/whatsapperha",
+    language: "TypeScript",
+    stars: 2,
+    year: "2025",
+    category: "Library",
   },
   {
     name: "watch2gether-local",
@@ -65,18 +78,9 @@ const projects: Project[] = [
     stack: ["JavaScript", "WebRTC", "P2P"],
     url: "https://github.com/rayenking/watch2gether-local",
     language: "JavaScript",
+    stars: 1,
     year: "2026",
     category: "P2P Tool",
-  },
-  {
-    name: "ztef670block",
-    description:
-      "Network scanner & device blocker for ZTEF670 routers, automated via Puppeteer.",
-    stack: ["TypeScript", "Puppeteer", "Automation"],
-    url: "https://github.com/rayenking/ztef670block",
-    language: "TypeScript",
-    year: "2025",
-    category: "Automation",
   },
 ];
 
@@ -86,14 +90,18 @@ const langColors: Record<string, string> = {
   JavaScript: "bg-yellow-500",
   Go: "bg-cyan-500",
   Python: "bg-emerald-500",
+  Kotlin: "bg-violet-500",
+  Swift: "bg-orange-400",
   PowerShell: "bg-sky-500",
 };
+
+const PUBLIC_REPOS = 26;
 
 export function Projects() {
   return (
     <section
       id="work"
-      className="relative border-t border-foreground/10 px-6 py-32 sm:px-12 lg:px-24"
+      className="relative scroll-mt-20 border-t border-foreground/10 px-6 py-24 sm:px-12 sm:py-32 lg:px-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -101,7 +109,7 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16 flex items-end justify-between"
+          className="mb-12 flex items-end justify-between sm:mb-16"
         >
           <div>
             <div className="mb-4 flex items-center gap-3">
@@ -138,7 +146,7 @@ export function Projects() {
           className="mt-12 flex items-center justify-between border-t border-foreground/10 pt-8"
         >
           <p className="text-xs text-muted">
-            + 10 more repos on GitHub
+            + {PUBLIC_REPOS - projects.length - 3} more public repos on GitHub
           </p>
           <a
             href="https://github.com/rayenking"
@@ -188,7 +196,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        <h3 className="font-serif text-3xl tracking-tight transition-transform duration-500 group-hover:-translate-y-0.5">
+        <h3 className="font-serif text-2xl tracking-tight sm:text-3xl transition-transform duration-500 group-hover:-translate-y-0.5">
           {project.name}
           <ArrowUpRight className="ml-1 inline-block h-4 w-4 -translate-y-1 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1.5 group-hover:text-foreground" />
         </h3>

@@ -3,20 +3,20 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "16", label: "Open source repos" },
+  { value: "26", label: "Public repos" },
   { value: "3+", label: "Years building" },
-  { value: "5+", label: "Languages" },
+  { value: "7+", label: "Languages" },
 ];
 
 const facts = [
   "Writes Rust when Go isn't low-level enough, Go when Python is too slow.",
-  "Obsessed with developer tooling — SSH clients, bots, CLIs, automation.",
+  "Obsessed with developer tooling — SSH clients, macOS apps, bots, MCP servers, automation.",
   "Ships real projects, not tutorials. Prefers MIT-licensed open source.",
 ];
 
 export function About() {
   return (
-    <section id="about" className="relative border-t border-foreground/10 px-6 py-32 sm:px-12 lg:px-24">
+    <section id="about" className="relative scroll-mt-20 border-t border-foreground/10 px-6 py-24 sm:px-12 sm:py-32 lg:px-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -50,9 +50,10 @@ export function About() {
             <div className="mt-10 space-y-6 text-base leading-relaxed text-foreground/80 max-w-xl">
               <p>
                 Based in Indonesia. I build tools I&apos;d actually use —
-                from SSH clients to WhatsApp bots to Telegram AI agents.
-                Backend is my home base (Rust, Go, TypeScript, Python),
-                but I pick up frontend when a project needs it.
+                from SSH clients and native macOS apps to SMS gateways and
+                MCP servers for AI agents. Backend is my home base (Rust, Go,
+                TypeScript, Python), but I go native (Swift, Kotlin) or
+                frontend whenever a project needs it.
               </p>
               <p className="text-muted">
                 When I&apos;m not writing code, I&apos;m probably refactoring
@@ -84,7 +85,7 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-foreground/10"
           >
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-serif text-4xl tracking-tight sm:text-5xl">
@@ -107,9 +108,16 @@ export function About() {
               </div>
               <p className="text-sm leading-relaxed">
                 Shipping{" "}
-                <span className="font-serif italic">Iris SSH Manager</span> v0.x
-                — a Tauri + Rust SSH client with split panes, SFTP, and
-                command palette.
+                <a
+                  href="https://github.com/rayenking/rynamic"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-serif italic underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  Rynamic
+                </a>{" "}
+                — a Dynamic Island for macOS with notifications, live
+                activities, and a built-in coding agent.
               </p>
             </div>
 

@@ -5,19 +5,19 @@ import { motion } from "framer-motion";
 const techCategories = [
   {
     label: "Languages",
-    items: ["Rust", "Go", "TypeScript", "Python", "JavaScript"],
+    items: ["Rust", "Go", "TypeScript", "Python", "Swift", "Kotlin"],
   },
   {
     label: "Backend",
-    items: ["Node.js", "Tokio", "Axum", "Express", "gRPC", "PostgreSQL"],
+    items: ["Tokio", "Axum", "SQLx", "Node.js", "PostgreSQL", "SQLite", "gRPC"],
   },
   {
-    label: "Frontend",
-    items: ["React", "Next.js", "Tailwind", "Framer Motion"],
+    label: "Apps & Frontend",
+    items: ["Tauri 2", "SwiftUI", "Jetpack Compose", "React", "Next.js", "Tailwind"],
   },
   {
-    label: "Tools",
-    items: ["Tauri", "Docker", "Linux", "Git"],
+    label: "Tools & AI",
+    items: ["Docker", "Linux", "Git", "MCP", "Claude Code", "OpenCode"],
   },
 ];
 
@@ -25,22 +25,22 @@ const marqueeTech = [
   "Rust",
   "Go",
   "TypeScript",
+  "Swift",
+  "Kotlin",
   "Python",
   "Tauri",
+  "SwiftUI",
   "Next.js",
-  "React",
-  "Node.js",
-  "Tailwind",
   "PostgreSQL",
   "Docker",
-  "Linux",
-  "gRPC",
+  "MCP",
   "Tokio",
+  "Axum",
 ];
 
 export function Stack() {
   return (
-    <section className="relative border-t border-foreground/10 py-32 overflow-hidden">
+    <section id="stack" className="relative scroll-mt-20 overflow-hidden border-t border-foreground/10 py-24 sm:py-32">
       <div className="px-6 sm:px-12 lg:px-24">
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -103,12 +103,12 @@ export function Stack() {
         </div>
       </div>
 
-      <div className="relative mt-24 flex overflow-hidden border-y border-foreground/10 py-8">
+      <div className="relative mt-20 flex overflow-hidden border-y border-foreground/10 py-8">
         <div className="animate-marquee flex shrink-0 items-center gap-16 whitespace-nowrap">
           {[...marqueeTech, ...marqueeTech].map((tech, i) => (
             <div
               key={i}
-              className="flex items-center gap-16 font-serif text-5xl italic text-muted sm:text-6xl md:text-7xl"
+              className="flex items-center gap-16 font-serif text-4xl italic text-muted sm:text-6xl md:text-7xl"
             >
               <span>{tech}</span>
               <span className="text-foreground">✦</span>

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portofolio-ryns
 
-## Getting Started
+Personal portfolio of **Ryns** ([@rayenking](https://github.com/rayenking)), live at [itsryns.cyou](https://itsryns.cyou).
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and Framer Motion. Light/dark theme, an interactive pixel globe in the hero, and no backend: everything is static.
+
+## Sections
+
+| Section | Component | What it shows |
+|---|---|---|
+| Hero | `components/Hero.tsx` | Name, tagline, current focus, interactive pixel globe (`PixelGlobe.tsx`) |
+| About | `components/About.tsx` | Bio, stats, "Now" card |
+| Featured | `components/Featured.tsx` | Case studies: Rynamic, DroidBeam, WhaRa |
+| Work | `components/Projects.tsx` | Grid of other projects |
+| Toolkit | `components/Stack.tsx` | Tech stack + marquee |
+| Contact | `components/Contact.tsx` | Email, socials, footer |
+
+## Updating content
+
+All content lives as plain arrays at the top of each component:
+
+- **Featured project**: add an entry to `projects` in `components/Featured.tsx`. `mock` picks the preview: `"island"` (animated mock), `"carousel"` or `"duo"` (screenshots listed in `shots`).
+- **Project card**: add an entry to `projects` in `components/Projects.tsx`. Add a color to `langColors` for a new language, and update `PUBLIC_REPOS` when the repo count changes.
+- **Stack**: edit `techCategories` and `marqueeTech` in `components/Stack.tsx`.
+- **Stats / "Now"**: edit `stats` and the "Now" card in `components/About.tsx`.
+
+Images go in `public/`.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires Node.js 20 or later.

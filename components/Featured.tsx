@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Terminal, Shield, Zap, Package, Camera, Sparkles, Layout, Share2 } from "lucide-react";
+import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Webhook, Wifi, Palette } from "lucide-react";
 
 type FeaturedProject = {
   num: string;
@@ -19,92 +19,135 @@ type FeaturedProject = {
   stack: string[];
   features: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[];
   cta: { primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  mock: "terminal" | "photobooth";
+  mock: "island" | "carousel" | "duo";
+  shots?: { src: string; label: string }[];
   tint: string;
 };
 
 const projects: FeaturedProject[] = [
   {
     num: "01",
-    badge: "Open Source · MIT",
-    icon: "i",
-    name: "IrisX",
-    tagline: "Flagship",
+    badge: "Open Source · MIT · New",
+    icon: "r",
+    name: "Rynamic",
+    tagline: "Latest",
     description:
-      "A modern, cross-platform SSH client and connection manager built with Tauri 2.0 + Rust. Fast, lightweight, fully open source, and made as a personal alternative to Termius / Bitvise.",
+      "A Dynamic Island for your Mac — notifications, live activities, media, quick tools, and a coding agent (OpenCode or Claude Code) in one small island at the top of the screen.",
     caseStudy: {
       heading: (
         <>
-          Building the SSH client I <span className="italic">wished</span> existed.
+          The notch, turned into a <span className="italic">workspace</span>.
         </>
       ),
-      body: "After years of switching between Termius, iTerm, and raw OpenSSH, I built IrisX to bring connection management, terminal, SFTP, port forwarding, snippets, and quick actions into one native desktop app.",
+      body: "Rynamic replaces the built-in macOS banners with an island that grows when something happens: reply to messages inline, stack notifications like iPhone, drop files on a shelf for AirDrop, and chat with a coding agent without leaving what you're doing. Native Swift, themeable, MIT licensed.",
     },
-    stack: ["Tauri 2.0", "Rust", "React", "TypeScript", "Tailwind v4", "xterm.js", "russh"],
+    stack: ["Swift", "SwiftUI", "AppKit", "Accessibility API", "OpenCode", "Claude Code"],
     features: [
-      { icon: Terminal, label: "SSH Terminal", desc: "xterm.js + WebGL, russh streaming" },
-      { icon: Zap, label: "Split Panes", desc: "Draggable dividers, multi-session" },
-      { icon: Package, label: "SFTP Browser", desc: "Dual-pane, drag & drop, r2r" },
-      { icon: Shield, label: "OS Keychain", desc: "Native credential storage" },
+      { icon: Bell, label: "Notifications", desc: "Inline reply, stacking, history" },
+      { icon: Music2, label: "Live Activities", desc: "Media, timers, charging, volume HUD" },
+      { icon: Bot, label: "Coding Agent", desc: "Chat with OpenCode / Claude Code" },
+      { icon: Package, label: "File Shelf", desc: "Drag in, AirDrop out" },
     ],
     cta: {
-      primary: { label: "View on GitHub", href: "https://github.com/rayenking/irisx" },
-      secondary: { label: "Download", href: "https://github.com/rayenking/irisx/releases" },
+      primary: { label: "View on GitHub", href: "https://github.com/rayenking/rynamic" },
     },
-    mock: "terminal",
-    tint: "from-pink-500/10 to-purple-500/10",
+    mock: "island",
+    tint: "from-sky-500/10 to-indigo-500/10",
   },
   {
     num: "02",
-    badge: "Product · Live",
-    icon: "n",
-    name: "na-booth",
-    tagline: "Main Product",
+    badge: "Open Source · Self-hosted",
+    icon: "d",
+    name: "DroidBeam",
+    tagline: "Infrastructure",
     description:
-      "Digital photobooth untuk event — capture langsung di browser, pilih layout (strip, square, portrait), dan print atau share instan.",
+      "Turn any Android phone into a self-hosted SMS gateway. Send and receive SMS through a REST API, with a single-binary Go server, a live web dashboard, and webhooks.",
     caseStudy: {
       heading: (
         <>
-          Digital photobooth untuk <span className="italic">event profesional</span>.
+          An SMS gateway from the phone <span className="italic">in your drawer</span>.
         </>
       ),
-      body: "Dibangun untuk operator event yang butuh kontrol penuh: multiple print sizes (4×3 strip, 4×6 landscape, 6×6 square, 6×4 portrait), capture multi-shot langsung dari browser, dan customizable template per event.",
+      body: "Paid SMS APIs are expensive and often don't reach local numbers well. DroidBeam pairs a Kotlin/Compose app with a Go server: multiple phones, dual SIM with automatic fallback, LAN-first with cloud failover, delivery reports, and HMAC-signed webhooks. One static binary with SQLite, about 13 MB as a Docker image.",
     },
-    stack: ["React", "Vite", "Express", "Bun", "Tailwind"],
+    stack: ["Go", "SQLite", "Kotlin", "Jetpack Compose", "Docker"],
     features: [
-      { icon: Camera, label: "Live Capture", desc: "Browser camera, multi-shot sequence" },
-      { icon: Layout, label: "Print Sizes", desc: "Strip, square, portrait, landscape" },
-      { icon: Sparkles, label: "Custom Templates", desc: "Per-event branding & styling" },
+      { icon: MessageSquare, label: "REST API", desc: "Send, receive, delivery reports" },
+      { icon: Smartphone, label: "Multi-device, dual SIM", desc: "Per-message routing with fallback" },
+      { icon: Webhook, label: "Webhooks", desc: "Status, incoming SMS, battery, HMAC" },
+      { icon: Wifi, label: "LAN-first", desc: "Cloud failover when the LAN drops" },
     ],
     cta: {
-      primary: { label: "Try it live", href: "https://na-booth.itsryns.cyou" },
+      primary: { label: "View on GitHub", href: "https://github.com/rayenking/DroidBeam" },
+      secondary: { label: "Download", href: "https://github.com/rayenking/DroidBeam/releases/latest" },
     },
-    mock: "photobooth",
-    tint: "from-amber-500/10 to-rose-500/10",
+    mock: "carousel",
+    shots: [
+      { src: "/droidbeam-dark.png", label: "Dashboard · Dark" },
+      { src: "/droidbeam-light.png", label: "Dashboard · Light" },
+    ],
+    tint: "from-teal-500/10 to-emerald-500/10",
+  },
+  {
+    num: "03",
+    badge: "Open Source · macOS",
+    icon: "w",
+    name: "WhaRa",
+    tagline: "Desktop App",
+    description:
+      "The original WhatsApp Web in a lightweight native macOS app. A compact Telegram-style layout, Theme Studio, and real Mac integration — no Electron, no unofficial client library.",
+    caseStudy: {
+      heading: (
+        <>
+          WhatsApp Web, with a <span className="italic">native Mac feel</span>.
+        </>
+      ),
+      body: "WhaRa wraps the real web.whatsapp.com in the system WKWebView through Tauri 2, then adds a scoped, reversible UI layer on top: a single-pane compact mode down to 470 × 740, six themes with 13 color controls, unread counts in the menu bar, notifications, a global shortcut, and launch at login.",
+    },
+    stack: ["Rust", "Tauri 2", "WKWebView", "JavaScript"],
+    features: [
+      { icon: Layout, label: "Compact Mode", desc: "Single-pane layout for small windows" },
+      { icon: Palette, label: "Theme Studio", desc: "6 looks, 13 color controls" },
+      { icon: Bell, label: "Mac Integration", desc: "Menu bar, badges, global shortcut" },
+      { icon: Shield, label: "Official Web Client", desc: "No reverse-engineered protocol" },
+    ],
+    cta: {
+      primary: { label: "View on GitHub", href: "https://github.com/rayenking/WhaRa" },
+      secondary: { label: "Download", href: "https://github.com/rayenking/WhaRa/releases/latest" },
+    },
+    mock: "duo",
+    shots: [
+      { src: "/whara-1.png", label: "Chat list" },
+      { src: "/whara-2.png", label: "Conversation" },
+    ],
+    tint: "from-green-500/10 to-lime-500/10",
   },
 ];
 
 export function Featured() {
   return (
-    <section className="relative border-t border-foreground/10 px-6 py-32 sm:px-12 lg:px-24">
+    <section
+      id="featured"
+      className="relative scroll-mt-20 border-t border-foreground/10 px-6 py-24 sm:px-12 sm:py-32 lg:px-24"
+    >
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex items-center gap-4"
+          className="mb-16 flex items-center gap-4"
         >
           <span className="text-[10px] font-mono tracking-[0.2em] text-muted uppercase">
             § Featured
           </span>
           <span className="h-px flex-1 bg-foreground/10" />
           <span className="text-[10px] font-mono tracking-[0.2em] text-muted uppercase">
-            Highlights
+            {String(projects.length).padStart(2, "0")} Highlights
           </span>
         </motion.div>
 
-        <div className="space-y-24">
+        <div className="space-y-28 sm:space-y-36">
           {projects.map((project, i) => (
             <FeaturedRow key={project.name} project={project} reversed={i % 2 === 1} />
           ))}
@@ -148,7 +191,13 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
               <ArrowUpRight className="h-5 w-5 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
             </div>
 
-            {project.mock === "terminal" ? <TerminalMock /> : <PhotoboothMock />}
+            {project.mock === "island" ? (
+              <IslandMock />
+            ) : project.mock === "duo" ? (
+              <DuoMock name={project.name} shots={project.shots ?? []} />
+            ) : (
+              <CarouselMock name={project.name} shots={project.shots ?? []} />
+            )}
 
             <p className="max-w-lg text-base leading-relaxed text-muted">{project.description}</p>
 
@@ -176,7 +225,7 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
         <div className="sticky top-24 space-y-8">
           <div>
             <div className="mb-3 flex items-center gap-2 text-[10px] font-mono tracking-widest text-muted uppercase">
-              <span>→ {project.tagline === "Main Product" ? "Product" : "Case study"}</span>
+              <span>→ {project.tagline}</span>
               <span className="h-px w-6 bg-muted/40" />
               <span>{project.num}</span>
             </div>
@@ -234,56 +283,65 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
   );
 }
 
-function TerminalMock() {
+function IslandMock() {
+  const states = [
+    { title: "Telegram · Zoro", body: "deploy udah beres? 🚀", icon: Bell, accent: "bg-sky-400", soft: "bg-sky-400/20" },
+    { title: "Claude Code", body: "Refactored 4 files · tests passing", icon: Bot, accent: "bg-orange-400", soft: "bg-orange-400/20" },
+    { title: "Now Playing", body: "Lo-fi beats · 2:14", icon: Music2, accent: "bg-pink-400", soft: "bg-pink-400/20" },
+  ];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setIndex((i) => (i + 1) % states.length), 2800);
+    return () => clearInterval(t);
+  }, [states.length]);
+
+  const current = states[index];
+
   return (
-    <div className="aspect-video overflow-hidden rounded-xl border border-foreground/10 bg-[#0a0a0a]">
-      <div className="flex h-full flex-col">
-        <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-          <div className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-          <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/80" />
-          <div className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
-          <div className="ml-4 font-mono text-[10px] tracking-wider text-white/40 uppercase">
-            iris · production.server
-          </div>
-        </div>
-        <div className="flex flex-1 font-mono text-xs">
-          <div className="w-48 border-r border-white/10 p-3">
-            <div className="mb-2 text-[9px] tracking-wider text-white/40 uppercase">
-              Connections
-            </div>
-            <div className="space-y-1">
-              <div className="rounded bg-pink-500/10 px-2 py-1 text-pink-300">● production</div>
-              <div className="px-2 py-1 text-white/50">● staging</div>
-              <div className="px-2 py-1 text-white/50">● dev-vm</div>
-              <div className="px-2 py-1 text-white/50">● raspberry</div>
-            </div>
-          </div>
-          <div className="flex-1 p-3 text-white/70">
-            <div className="text-green-400">ryns@production:~$</div>
-            <div className="text-white/50">$ systemctl status iris-api</div>
-            <div className="mt-2 text-white/60">
-              <span className="text-green-400">●</span> iris-api.service
-            </div>
-            <div className="text-white/40">
-              {" "}Active: <span className="text-green-400">active (running)</span>
-            </div>
-            <div className="mt-2 inline-flex items-center text-green-400">
-              ryns@production:~$
-              <span className="ml-1 inline-block h-3 w-1.5 cursor-blink bg-green-400" />
-            </div>
-          </div>
-        </div>
+    <div className="relative aspect-video overflow-hidden rounded-xl border border-foreground/10 bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950">
+      <div className="absolute inset-0 opacity-40 [background:radial-gradient(circle_at_30%_80%,rgba(56,189,248,0.35),transparent_45%),radial-gradient(circle_at_80%_20%,rgba(129,140,248,0.35),transparent_40%)]" />
+
+      {/* menu bar */}
+      <div className="relative flex items-center justify-between px-4 py-1.5 font-mono text-[9px] text-white/60">
+        <span>Finder &nbsp; File &nbsp; Edit &nbsp; View</span>
+        <span>100% ▮ &nbsp; Mon 09:41</span>
+      </div>
+
+      {/* island */}
+      <div className="absolute left-1/2 top-1 flex w-[85%] max-w-[300px] -translate-x-1/2 justify-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ width: "40%", height: 26, opacity: 0.8 }}
+            animate={{ width: "100%", height: 64, opacity: 1 }}
+            exit={{ width: "40%", height: 26, opacity: 0.8 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-3 overflow-hidden rounded-[22px] bg-black px-4 shadow-2xl shadow-black/60 ring-1 ring-white/10"
+          >
+            <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${current.soft}`}>
+              <current.icon className="h-4 w-4 text-white" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[11px] font-medium text-white">{current.title}</span>
+              <span className="block truncate text-[10px] text-white/60">{current.body}</span>
+            </span>
+            <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${current.accent}`} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* dock hint */}
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-xl border border-white/10 bg-white/10 p-1.5 backdrop-blur">
+        {["bg-sky-400/80", "bg-emerald-400/80", "bg-orange-400/80", "bg-pink-400/80", "bg-violet-400/80"].map((c) => (
+          <span key={c} className={`h-5 w-5 rounded-md ${c}`} />
+        ))}
       </div>
     </div>
   );
 }
 
-function PhotoboothMock() {
-  const slides = [
-    { src: "/nabooth-1.png", label: "Booth Interface" },
-    { src: "/nabooth-2.png", label: "Landing Page" },
-    { src: "/nabooth-3.png", label: "Plans" },
-  ];
+function CarouselMock({ name, shots: slides }: { name: string; shots: { src: string; label: string }[] }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -312,7 +370,7 @@ function PhotoboothMock() {
         >
           <Image
             src={slides[index].src}
-            alt={`na-booth ${slides[index].label}`}
+            alt={`${name} ${slides[index].label}`}
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
             className="object-cover object-top"
@@ -325,7 +383,7 @@ function PhotoboothMock() {
       {/* Label tag */}
       <div className="absolute bottom-3 left-3 z-10 flex gap-1.5">
         <span className="rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-mono text-white tracking-wider uppercase backdrop-blur">
-          ● LIVE
+          ● {name}
         </span>
         <motion.span
           key={`label-${index}`}
@@ -351,6 +409,35 @@ function PhotoboothMock() {
           />
         ))}
       </div>
+    </div>
+  );
+}
+
+function DuoMock({ name, shots }: { name: string; shots: { src: string; label: string }[] }) {
+  return (
+    <div className="relative flex aspect-video items-center justify-center gap-4 overflow-hidden rounded-xl border border-foreground/10 bg-gradient-to-br from-emerald-950 via-stone-900 to-green-950 px-6 sm:gap-6">
+      <div className="absolute inset-0 opacity-40 [background:radial-gradient(circle_at_20%_20%,rgba(74,222,128,0.25),transparent_45%),radial-gradient(circle_at_85%_85%,rgba(163,230,53,0.2),transparent_40%)]" />
+      {shots.map((shot, i) => (
+        <motion.div
+          key={shot.src}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: i === 0 ? 8 : -8 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
+          className="relative h-[86%] aspect-[470/740] overflow-hidden rounded-lg shadow-2xl shadow-black/60 ring-1 ring-white/10"
+        >
+          <Image
+            src={shot.src}
+            alt={`${name} ${shot.label}`}
+            fill
+            sizes="(max-width: 1024px) 40vw, 260px"
+            className="object-cover object-top"
+          />
+        </motion.div>
+      ))}
+      <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-mono tracking-wider text-white uppercase backdrop-blur">
+        ● Compact mode · 470 × 740
+      </span>
     </div>
   );
 }

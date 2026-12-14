@@ -26,7 +26,9 @@ export function Hero() {
 
       <PixelGlobe parentRef={ref} />
 
-      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-1 flex-col justify-center max-w-6xl">
+      {/* content and bottom row move together so the parallax never overlaps them */}
+      <motion.div style={{ y, opacity }} className="relative z-10 flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col justify-center max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -57,7 +59,7 @@ export function Hero() {
               <span className="text-muted">.</span>
               <br />
               <span className="text-muted">Fluent in </span>
-              <span className="font-mono text-sm sm:text-base md:text-lg">Go · TS · Python · Rust</span>
+              <span className="font-mono text-sm sm:text-base md:text-lg">Go · TS · Rust · Swift</span>
               <span className="text-muted">.</span>
             </p>
           </div>
@@ -71,10 +73,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 flex items-center gap-8 text-sm"
+          className="mt-12 flex flex-wrap items-center gap-6 text-sm sm:mt-16 sm:gap-8"
         >
           <a
-            href="#work"
+            href="#featured"
             className="group relative inline-flex items-center gap-3 rounded-full border border-foreground bg-foreground px-6 py-3 text-background transition-all hover:bg-transparent hover:text-foreground"
           >
             <span>Selected work</span>
@@ -90,13 +92,13 @@ export function Hero() {
             </span>
           </a>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.4 }}
-        className="relative z-10 flex items-end justify-between text-[10px] font-mono tracking-widest text-muted uppercase"
+        className="relative z-10 mt-12 flex items-end justify-between text-[10px] font-mono tracking-widest text-muted uppercase"
       >
         <div className="flex items-center gap-3">
           <span className="relative flex h-2 w-2">
@@ -108,11 +110,12 @@ export function Hero() {
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex items-center gap-2"
+          className="hidden items-center gap-2 sm:flex"
         >
           Scroll to explore
           <ArrowDown className="h-3 w-3" />
         </motion.div>
+      </motion.div>
       </motion.div>
     </section>
   );
@@ -151,14 +154,23 @@ function CurrentFocus() {
       <p className="text-sm leading-relaxed text-foreground/80">
         Building{" "}
         <a
-          href="https://github.com/rayenking/iris-ssh-manager"
+          href="https://github.com/rayenking/rynamic"
           target="_blank"
           rel="noopener noreferrer"
           className="pointer-events-auto underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
         >
-          Iris SSH Manager
+          Rynamic
         </a>
-        {" "}— a Tauri + Rust SSH client as a personal alternative to Termius.
+        {" "}— a Dynamic Island for macOS, and native Mac apps like{" "}
+        <a
+          href="https://github.com/rayenking/WhaRa"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+        >
+          WhaRa
+        </a>
+        .
       </p>
     </div>
   );

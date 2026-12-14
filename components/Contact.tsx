@@ -32,7 +32,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative border-t border-foreground/10 px-6 py-32 sm:px-12 lg:px-24">
+    <section id="contact" className="relative scroll-mt-20 border-t border-foreground/10 px-6 pt-24 pb-12 sm:px-12 sm:pt-32 lg:px-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -62,14 +62,15 @@ export function Contact() {
               <span className="text-muted">.</span>
             </h2>
             <p className="mt-8 max-w-md text-base leading-relaxed text-muted">
-              Punya project backend yang butuh performa, tool internal yang
-              perlu dibangun, atau mau kolaborasi open source? Kirim aja.
+              Punya project backend yang butuh performa, app native yang
+              perlu dibangun, tool internal, atau mau kolaborasi open source?
+              Kirim aja.
             </p>
 
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
                 href={`mailto:${EMAIL}`}
-                className="group inline-flex items-center gap-3 border-b border-foreground pb-2 font-serif text-2xl italic transition-colors hover:text-foreground"
+                className="group inline-flex items-center gap-3 border-b border-foreground pb-2 break-all font-serif text-xl italic transition-colors sm:text-2xl hover:text-foreground"
               >
                 {EMAIL}
                 <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -149,7 +150,7 @@ export function Contact() {
                 aria-hidden
               />
             </span>
-            <span>© 2026 Ryns · rayenking</span>
+            <span>© {new Date().getFullYear()} Ryns · rayenking</span>
           </span>
           <span className="flex items-center gap-3">
             <span>Next.js</span>
