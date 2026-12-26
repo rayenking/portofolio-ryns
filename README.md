@@ -19,7 +19,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and Framer Motion.
 
 All content lives as plain arrays at the top of each component:
 
-- **Featured project**: add an entry to `projects` in `components/Featured.tsx`. `mock` picks the preview: `"island"` (animated mock), `"carousel"` or `"duo"` (screenshots listed in `shots`).
+- **Featured project**: add an entry to `projects` in `components/Featured.tsx`. `mock` picks the preview: `"island"` (animated mock), `"carousel"` or `"duo"` (screenshots listed in `shots`), or `"video"` (file and poster in `video`; it plays muted, sound is a button).
 - **Project card**: add an entry to `projects` in `components/Projects.tsx`. Add a color to `langColors` for a new language, and update `PUBLIC_REPOS` when the repo count changes.
 - **Stack**: edit `techCategories` and `marqueeTech` in `components/Stack.tsx`.
 - **Stats / "Now"**: edit `stats` and the "Now" card in `components/About.tsx`.

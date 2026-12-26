@@ -2,8 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Camera, Share2, Printer, Webhook, Wifi, Palette } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Camera, Share2, Printer, Webhook, Wifi, Palette, Play, Pause, Volume2, VolumeX } from "lucide-react";
 
 type FeaturedProject = {
   num: string;
@@ -21,8 +21,10 @@ type FeaturedProject = {
   stack: string[];
   features: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[];
   cta: { primary: { label: string; href: string }; secondary?: { label: string; href: string } };
-  mock: "island" | "carousel" | "duo";
+  mock: "island" | "carousel" | "duo" | "video";
   shots?: { src: string; label: string }[];
+  /** for mock "video"; both files live in /public */
+  video?: { src: string; poster: string };
   tint: string;
 };
 
@@ -90,7 +92,8 @@ const projects: FeaturedProject[] = [
     cta: {
       primary: { label: "View on GitHub", href: "https://github.com/rayenking/rynamic" },
     },
-    mock: "island",
+    mock: "video",
+    video: { src: "/rynamic-demo.mp4", poster: "/rynamic-demo.jpg" },
     tint: "from-sky-500/10 to-indigo-500/10",
   },
   {
@@ -243,7 +246,9 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
               <ArrowUpRight className="h-5 w-5 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
             </div>
 
-            {project.mock === "island" ? (
+            {project.mock === "video" && project.video ? (
+              <VideoMock name={project.name} {...project.video} />
+            ) : project.mock === "island" ? (
               <IslandMock />
             ) : project.mock === "duo" ? (
               <DuoMock name={project.name} shots={project.shots ?? []} />
@@ -331,6 +336,91 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
           </div>
         </div>
       </motion.div>
+    </div>
+  );
+}
+
+/** Plays on its own, muted, while it is on screen. Sound only when the visitor asks for it. */
+function VideoMock({ name, src, poster }: { name: string; src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  /** the visitor paused it (or prefers less motion), so scrolling must not start it again */
+  const held = useRef(false);
+  const [source, setSource] = useState(src);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    held.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) video.pause();
+        else if (!held.current) video.play().catch(() => {});
+      },
+      { threshold: 0.35 },
+    );
+    seen.observe(video);
+    return () => seen.disconnect();
+  }, [source]);
+
+  /** the card is a link, so a press on a control must stay here */
+  const press = (act: (video: HTMLVideoElement) => void) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (ref.current) act(ref.current);
+  };
+
+  const togglePlay = press((video) => {
+    held.current = !video.paused;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+
+  const toggleSound = press((video) => {
+    video.muted = !video.muted;
+    if (video.muted) return;
+    held.current = false;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  });
+
+  /** Safari refuses video from hosts that don't send it in ranges; a whole copy always plays */
+  const loadWhole = async () => {
+    if (source !== src) return;
+    const res = await fetch(src).catch(() => null);
+    if (res?.ok) setSource(URL.createObjectURL(await res.blob()));
+  };
+
+  const control =
+    "inline-flex h-8 items-center gap-1.5 rounded-full bg-black/70 px-3 font-mono text-[10px] tracking-wider text-white uppercase backdrop-blur transition-colors hover:bg-black/90";
+
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-xl border border-foreground/10 bg-stone-950">
+      <video
+        ref={ref}
+        src={source}
+        poster={poster}
+        aria-label={`${name} demo video`}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+        onError={loadWhole}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute right-3 bottom-3 z-10 flex gap-1.5">
+        <button type="button" onClick={togglePlay} aria-label={playing ? "Pause video" : "Play video"} className={control}>
+          {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+        </button>
+        <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className={control}>
+          {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
+          {muted ? "Tap for sound" : "Mute"}
+        </button>
+      </div>
     </div>
   );
 }
