@@ -412,13 +412,14 @@ function VideoMock({ name, src, poster }: { name: string; src: string; poster: s
         onError={loadWhole}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute right-3 bottom-3 z-10 flex gap-1.5">
+      {/* on top, since the film's own words sit at the bottom */}
+      <div className="absolute top-2 right-2 z-10 flex gap-1.5 sm:top-3 sm:right-3">
         <button type="button" onClick={togglePlay} aria-label={playing ? "Pause video" : "Play video"} className={control}>
           {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
         </button>
         <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className={control}>
           {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
-          {muted ? "Tap for sound" : "Mute"}
+          {muted ? "Sound" : "Mute"}
         </button>
       </div>
     </div>
