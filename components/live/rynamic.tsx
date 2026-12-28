@@ -17,12 +17,12 @@ type Look = "flow" | "tiles" | "classic";
 type Tab = "home" | "alerts" | "shelf" | "calendar" | "mirror" | "code" | "tools" | "settings";
 type Mode = "idle" | "compact" | "detail" | "open";
 
-const tabs: { id: Tab; icon: IconName; title: string }[] = [
+const tabs: { id: Tab; icon: IconName | "webcam"; title: string }[] = [
   { id: "home", icon: "home", title: "Home" },
   { id: "alerts", icon: "alert", title: "Alerts" },
   { id: "shelf", icon: "mail_inbox", title: "Shelf" },
   { id: "calendar", icon: "calendar", title: "Calendar" },
-  { id: "mirror", icon: "camera_dome", title: "Mirror" },
+  { id: "mirror", icon: "webcam", title: "Mirror" },
   { id: "code", icon: "code", title: "Code" },
   { id: "tools", icon: "grid", title: "Tools" },
   { id: "settings", icon: "settings", title: "Settings" },
@@ -1455,7 +1455,7 @@ function Desk({ island: s, dark }: { island: Island; dark: boolean }) {
       <div className="ry-files-on-desk">
         {files.map((f) => <DeskFile key={f} name={f} island={s} />)}
       </div>
-      <i className="ry-dim" style={{ opacity: (1 - s.bright) * 0.45 }} />
+      <i className="ry-dim" style={{ opacity: Math.max(0, 0.7 - s.bright) * 0.75 }} />
       <IslandShape island={s} ink={ink} player={player} verses={verses} />
       {s.shot > 0 && <i key={s.shot} className="ry-shot" />}
       {s.asleep && (

@@ -12,10 +12,14 @@ export const mmss = (seconds: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-export function Icon({ name, size = 16, filled }: { name: IconName; size?: number; filled?: boolean }) {
+/** drawn here: a camera on its stand, which the icon set does not have */
+const webcam =
+  "M10 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zm0 1a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11zM10 5.25a2.75 2.75 0 1 1 0 5.5a2.75 2.75 0 1 1 0-5.5zm0 1a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5zM5.5 17.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1 0-1zM9.5 14.5h1v3h-1z";
+
+export function Icon({ name, size = 16, filled }: { name: IconName | "webcam"; size?: number; filled?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="currentColor" aria-hidden className="lp-icon">
-      <path d={icons[name][filled ? 1 : 0]} />
+      <path d={name === "webcam" ? webcam : icons[name][filled ? 1 : 0]} />
     </svg>
   );
 }

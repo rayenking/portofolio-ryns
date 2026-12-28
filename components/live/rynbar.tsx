@@ -172,7 +172,7 @@ function Mark({ size }: { size: number }) {
 function StartSign({ kind }: { kind: StartIcon }) {
   if (kind === "rynbar") return <span className="rb-start disc"><Mark size={20} /></span>;
   if (kind === "dots") return <span className="rb-start dots">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>;
-  if (kind === "ring") return <span className="rb-start ring"><i /></span>;
+  if (kind === "ring") return <span className="rb-start hoop"><i /></span>;
   return <span className={cx("rb-start tiles", kind === "round" && "disc")}>{[0, 1, 2, 3].map((i) => <i key={i} />)}</span>;
 }
 
@@ -928,7 +928,7 @@ function Desk({ bar: b, dark }: { bar: Bar; dark: boolean }) {
       ) : (
         <BarView {...p} />
       )}
-      <i className="rb-dim" style={{ opacity: (1 - b.bright) * 0.5 }} />
+      <i className="rb-dim" style={{ opacity: Math.max(0, 0.7 - b.bright) * 0.75 }} />
     </div>
   );
 }

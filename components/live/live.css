@@ -18,6 +18,10 @@
   user-select: text;
   -webkit-user-select: text;
 }
+.lp * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent;
+}
 .lp-desk {
   position: absolute;
   top: 0;
@@ -171,7 +175,7 @@
 }
 .lp-say {
   min-height: 1.5em;
-  margin-top: 12px;
+  margin: 8px 0 -4px;
   font-size: 13.5px;
   color: var(--muted);
 }
