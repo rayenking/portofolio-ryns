@@ -2,8 +2,8 @@ export type ProductLinks = {
   name: string;
   line: string;
   logo: string;
-  /** the logo is a full circle, so it shows whole instead of filling a rounded square */
-  round?: boolean;
+  /** the logo is only the mark, so it shows whole instead of filling a rounded square */
+  bare?: boolean;
   page: string;
   /** an app to download: always points to the newest release */
   download?: string;
@@ -18,7 +18,7 @@ export const nabooth = {
   name: "Nabooth",
   line: "A photobooth on your tablet",
   logo: "/logos/nabooth.png",
-  round: true,
+  bare: true,
   page: "/nabooth",
   site: "https://nabooth.id/en",
   pricing: "https://nabooth.id/en/pricing",

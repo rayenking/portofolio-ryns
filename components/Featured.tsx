@@ -38,7 +38,7 @@ const projects: FeaturedProject[] = [
     num: "01",
     badge: "SaaS · Live",
     icon: "n",
-    logo: { src: "/logos/nabooth.png", className: "rounded-full bg-white" },
+    logo: { src: "/logos/nabooth.png" },
     name: "Nabooth",
     tagline: "Main Product",
     description:

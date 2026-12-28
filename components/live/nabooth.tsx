@@ -217,7 +217,7 @@ function Welcome({ s, act }: BoothProps) {
   return (
     <div className="nb-welcome">
       <div className="nb-left">
-        <img className="nb-logo" src="/logos/nabooth-mark.png" alt="" width={240} height={165} />
+        <img className="nb-logo" src="/logos/nabooth.png" alt="" width={240} height={165} />
         <p className="nb-over">Welcome</p>
         <p className="nb-title">
           Nabooth<i>.</i>
