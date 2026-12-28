@@ -93,20 +93,11 @@
   min-width: 0;
 }
 .nb-logo {
-  color: var(--pink);
-  font-family: var(--font-instrument), serif;
-  font-size: 31px;
-  font-style: italic;
-  line-height: 1;
-}
-.nb-logo i {
-  color: #f9a8d4;
-}
-.nb-logo em {
-  color: #3b9fd6;
+  width: auto;
+  height: 46px;
 }
 .nb-over {
-  padding-top: 28px;
+  padding-top: 13px;
   color: var(--deep);
   font-size: 13px;
   font-weight: 700;
