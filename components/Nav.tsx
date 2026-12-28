@@ -2,10 +2,10 @@
 
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { productLinks } from "@/lib/products";
+import { products } from "@/lib/products";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -118,9 +118,9 @@ export function Nav() {
             className="max-h-[calc(100dvh-4.75rem)] overflow-y-auto px-6 sm:px-12 md:hidden"
           >
             <li className="border-t border-foreground/10 py-4">
-              <div className="mb-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">Products</div>
+              <div className="mb-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">My Products</div>
               <div className="space-y-1">
-                {productLinks.map((product) => (
+                {products.map((product) => (
                   <ProductLink key={product.name} product={product} onClick={() => setOpen(false)} />
                 ))}
               </div>
@@ -153,22 +153,20 @@ export function Nav() {
   );
 }
 
-function ProductLink({ product, onClick }: { product: (typeof productLinks)[number]; onClick?: () => void }) {
+function ProductLink({ product, onClick }: { product: (typeof products)[number]; onClick?: () => void }) {
   return (
     <a
-      href={product.href}
-      {...(product.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      href={product.page}
       onClick={onClick}
       className="group -mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-foreground/5 md:mx-0"
     >
       <span className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg">
-        <Image src={product.logo} alt="" fill sizes="36px" className="object-contain" />
+        <Image src={product.logo} alt="" fill sizes="36px" className="scale-[1.2] object-contain" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-serif text-xl leading-tight tracking-tight md:text-lg">{product.name}</span>
         <span className="block text-xs text-muted">{product.line}</span>
       </span>
-      {product.external && <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0 text-muted" />}
     </a>
   );
 }
@@ -202,11 +200,11 @@ function ProductsMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="products-menu"
-        className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs transition-all hover:bg-foreground/5 hover:text-foreground lg:px-4 ${
+        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition-all hover:bg-foreground/5 hover:text-foreground lg:px-4 ${
           open ? "bg-foreground/5 text-foreground" : "text-muted"
         }`}
       >
-        Products
+        My Products
         <ChevronDown className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence>
@@ -219,7 +217,7 @@ function ProductsMenu() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="absolute top-full left-0 mt-3 w-72 rounded-2xl border border-foreground/10 bg-background p-2 shadow-xl shadow-black/10"
           >
-            {productLinks.map((product) => (
+            {products.map((product) => (
               <ProductLink key={product.name} product={product} onClick={() => setOpen(false)} />
             ))}
           </motion.div>

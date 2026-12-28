@@ -17,9 +17,5 @@ export const rynbar = {
   download: "https://github.com/rayenking/rynbar/releases/latest/download/Rynbar.exe",
 };
 
-/** What the Products menu lists. Nabooth has its own site. */
-export const productLinks: { name: string; line: string; logo: string; href: string; external?: boolean }[] = [
-  { name: rynamic.name, line: rynamic.line, logo: rynamic.logo, href: rynamic.page },
-  { name: rynbar.name, line: rynbar.line, logo: rynbar.logo, href: rynbar.page },
-  { name: "Nabooth", line: "Digital photobooth for events", logo: "/logos/nabooth.png", href: "https://nabooth.id/en", external: true },
-];
+/** What the My Products menu lists. */
+export const products = [rynamic, rynbar];
