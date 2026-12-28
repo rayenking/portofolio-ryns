@@ -26,7 +26,8 @@ const product: Product = {
   intro:
     "Guests pick a template, smile at the countdown and take their strip with them. The booth runs in the browser of a tablet, and a phone can be its camera. Made for weddings, brands and anyone who runs a booth at events.",
   button: "Open Nabooth",
-  file: "nabooth.id · nothing to download · sign in with Google",
+  file: "nabooth.id · works in the browser today · sign in with Google",
+  soon: "The Nabooth app: on Google Play for tablets, and on the App Store for iPad.",
   facts: [
     { label: "Price", value: "Free to start, Pro for more" },
     { label: "Runs on", value: "iPad or tablet, in the browser" },
@@ -56,6 +57,7 @@ const product: Product = {
     { title: "Pick a template and let guests in", body: "Pair a phone first if you want a better camera, then start the session." },
   ],
   notes: [
+    { title: "Is there an app?", body: "Soon, on Google Play for tablets and on the App Store for iPad. Until then the booth runs in the browser, and you can put it on the home screen." },
     { title: "What Free gives you", body: "The booth, guest sessions, the basic templates, and downloading the strip. The site calls it enough to run small events." },
     { title: "What Pro adds", body: "Premium templates, your own frames and welcome screen, sharing by QR code, WhatsApp and email, and printing. What it costs now is on the site." },
     { title: "Paying for Pro", body: "By the week, the month or the year, through Tripay. It switches on by itself once the payment has gone through." },

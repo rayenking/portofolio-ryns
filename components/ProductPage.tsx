@@ -17,6 +17,8 @@ export type Product = {
   /** what the main button says, which downloads the app or opens the site, and the small line under it */
   button: string;
   file: string;
+  /** what is on its way, said once under the first buttons: words only, there is nothing to press yet */
+  soon?: string;
   facts: { label: string; value: string }[];
   /** what the live preview is, under it */
   live: string;
@@ -105,6 +107,12 @@ export function ProductPage({ product }: { product: Product }) {
               <div className="mt-10">
                 <Buttons product={product} tryIt />
               </div>
+              {product.soon && (
+                <p className="mt-8 max-w-xl border-l-2 border-brand pl-4 text-sm leading-relaxed text-foreground/80">
+                  <span className="mb-1 block font-mono text-[10px] tracking-[0.2em] text-brand uppercase">Coming soon</span>
+                  {product.soon}
+                </p>
+              )}
             </Reveal>
             <Reveal delay={0.15} className="lg:col-span-4 lg:self-end">
               <dl className="space-y-3 text-sm lg:border-l lg:border-foreground/10 lg:pl-8">
