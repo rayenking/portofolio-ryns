@@ -77,7 +77,7 @@ export function Nav() {
         <ul className="hidden items-center gap-1 rounded-full border border-foreground/10 bg-background/50 p-1 backdrop-blur md:flex">
           <ProductsMenu />
           {links.map((link) => (
-            <li key={link.name}>
+            <li key={link.name} className="flex">
               <a
                 href={to(link.href)}
                 className="rounded-full px-3 lg:px-4 py-1.5 text-xs text-muted transition-all hover:bg-foreground/5 hover:text-foreground"
@@ -192,7 +192,7 @@ function ProductsMenu() {
   return (
     <li
       ref={ref}
-      className="relative"
+      className="relative flex"
       onBlur={(e) => {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
