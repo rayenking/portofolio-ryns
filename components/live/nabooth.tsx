@@ -170,7 +170,7 @@ function Guests({ pose }: { pose: number }) {
         <path d="M-12 -53L0 -40L12 -53" fill="none" stroke="#fbcfe8" strokeWidth="5" />
         <g transform={`rotate(${her.tilt} 0 -60)`}>
           <ellipse cy="-94" rx="29" ry="32" fill="#f0c8a0" />
-          <path d="M-31 -90C-34 -136 34 -136 31 -90C28 -104 20 -112 10 -116C-4 -106 -24 -108 -31 -90z" fill="#6b3f2a" />
+          <path d="M-31 -90C-35 -143 35 -143 31 -90C28 -104 20 -112 10 -116C-4 -106 -24 -108 -31 -90z" fill="#6b3f2a" />
           <circle cx="21" cy="-120" r="6" fill="#fbbf24" />
           <g transform="translate(0 -90) scale(.94)">
             <Features face={her} wide={12} />
@@ -366,7 +366,6 @@ function Booth({ s, act }: BoothProps) {
   }, [s.step]);
   return (
     <>
-      <i className="nb-doorway" />
       <div className="nb-tablet">
         <div ref={box} key={s.step} tabIndex={-1} className="nb-screen" role="group" aria-label={`The booth: ${s.step}`}>
           <Screen s={s} act={act} />
@@ -402,7 +401,7 @@ export default function NaboothLive() {
           ))}
         </div>
         <div className="lp-things" role="group" aria-label="More">
-          <button type="button" aria-pressed={s.phone} onClick={() => act({ do: "phone" })}>
+          <button type="button" onClick={() => act({ do: "phone" })}>
             <Smartphone size={16} aria-hidden />
             {s.phone ? "Use the tablet’s camera" : "Pair a phone"}
           </button>

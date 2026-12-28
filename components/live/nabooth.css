@@ -19,21 +19,6 @@
   margin: 0;
 }
 
-/* the pink doorway behind the tablet */
-.nb-doorway {
-  position: absolute;
-  top: 26px;
-  bottom: -60px;
-  left: calc(50% - 150px);
-  width: 380px;
-  border: 82px solid #ff9cc8;
-  border-bottom: 0;
-  border-radius: 190px 190px 0 0;
-}
-.dark .nb-doorway {
-  border-color: #a03a72;
-}
-
 .nb-tablet {
   position: absolute;
   inset: 34px max(44px, calc(50% - 380px)) 34px max(44px, calc(50% - 380px));
@@ -54,6 +39,8 @@
   overflow: hidden;
   border-radius: 23px;
   background: #f4f4f6;
+}
+.nb-screen > * {
   animation: nb-in 0.35s ease-out;
 }
 .nb-screen:focus {
