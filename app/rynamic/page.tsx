@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bell, BookOpen, Bot, Music2, Package, Wrench } from "lucide-react";
 import { ProductPage, type Product } from "@/components/ProductPage";
-import { rynamic, rynbar } from "@/lib/products";
+import { rynamic } from "@/lib/products";
 
 const title = "Rynamic — a Dynamic Island for your Mac";
 const description =
@@ -60,7 +60,6 @@ const product: Product = {
     { title: "Permissions", body: "Accessibility is for instant notifications and for Open and Reply. Calendars, Camera and Screen Recording are optional, each for its own feature." },
     { title: "After an update", body: "If macOS asks for the permissions again, remove Rynamic from the list and add it back." },
   ],
-  sibling: rynbar,
 };
 
 export default function Page() {

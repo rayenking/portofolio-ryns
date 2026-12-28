@@ -3,6 +3,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 
 const apps = {
+  nabooth: lazy(() => import("./live/nabooth")),
   rynamic: lazy(() => import("./live/rynamic")),
   rynbar: lazy(() => import("./live/rynbar")),
 };

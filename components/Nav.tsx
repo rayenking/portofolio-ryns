@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { products } from "@/lib/products";
+import { products, type ProductLinks } from "@/lib/products";
+import { ProductLogo } from "./ProductLogo";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -153,16 +154,14 @@ export function Nav() {
   );
 }
 
-function ProductLink({ product, onClick }: { product: (typeof products)[number]; onClick?: () => void }) {
+function ProductLink({ product, onClick }: { product: ProductLinks; onClick?: () => void }) {
   return (
     <a
       href={product.page}
       onClick={onClick}
       className="group -mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-foreground/5 md:mx-0"
     >
-      <span className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg">
-        <Image src={product.logo} alt="" fill sizes="36px" className="scale-[1.2] object-contain" />
-      </span>
+      <ProductLogo product={product} size={36} className="h-9 w-9 rounded-lg" />
       <span className="min-w-0 flex-1">
         <span className="block font-serif text-xl leading-tight tracking-tight md:text-lg">{product.name}</span>
         <span className="block text-xs text-muted">{product.line}</span>

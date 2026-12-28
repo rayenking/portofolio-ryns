@@ -3,31 +3,31 @@ import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { Footer } from "./Footer";
 import { LivePreview, type LiveApp } from "./LivePreview";
 import { Nav } from "./Nav";
+import { ProductLogo } from "./ProductLogo";
 import { Reveal } from "./Reveal";
 import { VideoMock } from "./VideoMock";
-
-type Link = { name: string; line: string; logo: string; page: string; repo: string; download: string };
+import { products, type ProductLinks } from "@/lib/products";
 
 export type Product = {
-  links: Link;
+  links: ProductLinks;
   /** its live preview, which also names the colours of the page (globals.css) */
   app: LiveApp;
   headline: React.ReactNode;
   intro: string;
-  /** what the download button says, and the small line under it */
+  /** what the main button says, which downloads the app or opens the site, and the small line under it */
   button: string;
   file: string;
   facts: { label: string; value: string }[];
   /** what the live preview is, under it */
   live: string;
-  video: { src: string; poster: string };
+  video?: { src: string; poster: string };
   features: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[];
   scenes: { src: string; width: number; height: number; alt: string; title: string; body: string }[];
+  /** the heading over the steps, when there is nothing to install */
+  start?: string;
   install: { title: string; body: string }[];
   /** what people meet on the first start, and what is good to know before */
   notes: { title: string; body: string }[];
-  /** the other product */
-  sibling: Link;
 };
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -40,34 +40,40 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 function Buttons({ product, tryIt }: { product: Product; tryIt?: boolean }) {
+  const { download, site, repo, pricing } = product.links;
+  const away = { target: "_blank", rel: "noopener noreferrer" };
+  const quiet =
+    "group inline-flex items-center justify-center gap-2 rounded-lg border border-foreground/20 px-6 py-3 text-sm transition-colors hover:border-foreground/50";
+  const out = <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />;
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <a
-          href={product.links.download}
+          href={download ?? site}
+          {...(download ? {} : away)}
           className="group inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-6 py-3 text-sm text-on-brand transition-opacity hover:opacity-90"
         >
           {product.button}
-          <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+          {download ? <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" /> : out}
         </a>
         {tryIt && (
-          <a
-            href="#try"
-            className="group inline-flex items-center justify-center gap-2 rounded-lg border border-foreground/20 px-6 py-3 text-sm transition-colors hover:border-foreground/50"
-          >
+          <a href="#try" className={quiet}>
             Try it here
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
           </a>
         )}
-        <a
-          href={product.links.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center justify-center gap-2 rounded-lg border border-foreground/20 px-6 py-3 text-sm transition-colors hover:border-foreground/50"
-        >
-          View on GitHub
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        {repo && (
+          <a href={repo} {...away} className={quiet}>
+            View on GitHub
+            {out}
+          </a>
+        )}
+        {pricing && (
+          <a href={pricing} {...away} className={quiet}>
+            See the plans
+            {out}
+          </a>
+        )}
       </div>
       <p className="mt-4 font-mono text-xs text-muted">{product.file}</p>
     </div>
@@ -75,7 +81,8 @@ function Buttons({ product, tryIt }: { product: Product; tryIt?: boolean }) {
 }
 
 export function ProductPage({ product }: { product: Product }) {
-  const { links, sibling } = product;
+  const { links } = product;
+  const others = products.filter((other) => other.page !== links.page);
   const section = "relative scroll-mt-20 border-t border-foreground/10 px-6 pt-24 sm:px-12 sm:pt-32 lg:px-24";
   const space = "pb-24 sm:pb-32";
 
@@ -90,9 +97,7 @@ export function ProductPage({ product }: { product: Product }) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-8">
               <div className="mb-8 flex items-center gap-4">
-                <span className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-2xl">
-                  <Image src={links.logo} alt={`${links.name} logo`} fill sizes="56px" className="scale-[1.2] object-contain" priority />
-                </span>
+                <ProductLogo product={links} size={56} className="h-14 w-14 rounded-2xl" alt={`${links.name} logo`} priority />
                 <span className="font-serif text-3xl tracking-tight">{links.name}</span>
               </div>
               <h1 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">{product.headline}</h1>
@@ -118,14 +123,16 @@ export function ProductPage({ product }: { product: Product }) {
         </div>
       </header>
 
-      <section id="film" className={`${section} ${space}`}>
-        <div className="mx-auto max-w-6xl">
-          <Eyebrow>The film</Eyebrow>
-          <Reveal>
-            <VideoMock name={links.name} {...product.video} />
-          </Reveal>
-        </div>
-      </section>
+      {product.video && (
+        <section id="film" className={`${section} ${space}`}>
+          <div className="mx-auto max-w-6xl">
+            <Eyebrow>The film</Eyebrow>
+            <Reveal>
+              <VideoMock name={links.name} {...product.video} />
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <section id="features" className={`${section} ${space}`}>
         <div className="mx-auto max-w-6xl">
@@ -175,7 +182,7 @@ export function ProductPage({ product }: { product: Product }) {
 
       <section id="install" className={`${section} pb-12`}>
         <div className="mx-auto max-w-6xl">
-          <Eyebrow>Install</Eyebrow>
+          <Eyebrow>{product.start ?? "Install"}</Eyebrow>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-7">
               <ol className="space-y-8">
@@ -206,20 +213,21 @@ export function ProductPage({ product }: { product: Product }) {
             </Reveal>
           </div>
 
-          <Reveal className="mt-24">
-            <a
-              href={sibling.page}
-              className="group flex items-center gap-4 rounded-2xl border border-foreground/10 bg-card p-6 transition-all hover:border-foreground/30 sm:p-8"
-            >
-              <span className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl">
-                <Image src={sibling.logo} alt="" fill sizes="44px" className="scale-[1.2] object-contain" />
-              </span>
-              <span className="flex-1">
-                <span className="block font-serif text-2xl tracking-tight">{sibling.name}</span>
-                <span className="block text-sm text-muted">{sibling.line}</span>
-              </span>
-              <span className="text-muted transition-transform group-hover:translate-x-1">→</span>
-            </a>
+          <Reveal className="mt-24 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {others.map((other) => (
+              <a
+                key={other.page}
+                href={other.page}
+                className="group flex items-center gap-4 rounded-2xl border border-foreground/10 bg-card p-6 transition-all hover:border-foreground/30 sm:p-8"
+              >
+                <ProductLogo product={other} size={44} className="h-11 w-11 rounded-xl" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-2xl tracking-tight">{other.name}</span>
+                  <span className="block text-sm text-muted">{other.line}</span>
+                </span>
+                <span className="text-muted transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            ))}
           </Reveal>
 
           <Footer />

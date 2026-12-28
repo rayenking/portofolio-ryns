@@ -38,10 +38,31 @@
 }
 
 /*
- * The pages of the two apps wear the colours of the app, not of the portfolio.
+ * The pages of the products wear the colours of the product, not of the portfolio.
+ * Nabooth: the pinks and the ink of nabooth.id. The site itself has no dark side, so that one is its ink with its pink.
  * Rynamic: the desk of its pictures, its washi and ink, and the moss of its theme (IslandColors.swift).
  * Rynbar: the ground, the panel and the accent of its palettes (draw.rs).
  */
+:root:has([data-product="nabooth"]) {
+  --background: #fdf2f8;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --subtle: #fbdcea;
+  --accent: #db2777;
+  --card: #ffffff;
+  --brand: #db2777;
+  --on-brand: #ffffff;
+}
+:root[data-theme="dark"]:has([data-product="nabooth"]) {
+  --background: #0f172a;
+  --foreground: #fdf2f8;
+  --muted: #a9b4c6;
+  --subtle: #26314a;
+  --accent: #f472b6;
+  --card: #1a2440;
+  --brand: #f472b6;
+  --on-brand: #0f172a;
+}
 :root:has([data-product="rynamic"]) {
   --background: #d3dbe8;
   --foreground: #19231b;
@@ -172,6 +193,10 @@ body {
   color: var(--muted);
   font-size: 14px;
 }
+.live-room.nabooth {
+  height: clamp(420px, 116vw, 580px);
+  margin-bottom: 88px;
+}
 .live-room.rynamic {
   height: clamp(300px, 92vw, 540px);
   margin-bottom: 88px;
@@ -181,6 +206,9 @@ body {
   margin-bottom: 88px;
 }
 @media (min-width: 1100px) {
+  .live-room.nabooth {
+    height: 725px;
+  }
   .live-room.rynamic {
     height: 702px;
   }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AppWindow, Bell, BookOpen, Bot, Feather, PanelBottom } from "lucide-react";
 import { ProductPage, type Product } from "@/components/ProductPage";
-import { rynamic, rynbar } from "@/lib/products";
+import { rynbar } from "@/lib/products";
 
 const title = "Rynbar — a taskbar for Windows 11";
 const description =
@@ -61,7 +61,6 @@ const product: Product = {
     { title: "It is a first version", body: "So far it has run on one computer, with Windows 11 25H2, and it works on the main screen only. What is still missing is listed on GitHub." },
     { title: "To remove it", body: "Switch off “Start with Windows” in its settings, quit Rynbar and delete the file. If you connected Claude Code, run Rynbar.exe --disconnect first." },
   ],
-  sibling: rynamic,
 };
 
 export default function Page() {
