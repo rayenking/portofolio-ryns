@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { Footer } from "./Footer";
+import { LivePreview, type LiveApp } from "./LivePreview";
 import { Nav } from "./Nav";
 import { Reveal } from "./Reveal";
 import { VideoMock } from "./VideoMock";
@@ -9,12 +10,16 @@ type Link = { name: string; line: string; logo: string; page: string; repo: stri
 
 export type Product = {
   links: Link;
+  /** its live preview, which also names the colours of the page (globals.css) */
+  app: LiveApp;
   headline: React.ReactNode;
   intro: string;
   /** what the download button says, and the small line under it */
   button: string;
   file: string;
   facts: { label: string; value: string }[];
+  /** what the live preview is, under it */
+  live: string;
   video: { src: string; poster: string };
   features: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[];
   scenes: { src: string; width: number; height: number; alt: string; title: string; body: string }[];
@@ -34,17 +39,26 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Buttons({ product }: { product: Product }) {
+function Buttons({ product, tryIt }: { product: Product; tryIt?: boolean }) {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <a
           href={product.links.download}
-          className="group inline-flex items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-6 py-3 text-sm text-background transition-colors hover:bg-foreground/90"
+          className="group inline-flex items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-6 py-3 text-sm text-on-brand transition-opacity hover:opacity-90"
         >
           {product.button}
           <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
         </a>
+        {tryIt && (
+          <a
+            href="#try"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg border border-foreground/20 px-6 py-3 text-sm transition-colors hover:border-foreground/50"
+          >
+            Try it here
+            <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+          </a>
+        )}
         <a
           href={product.links.repo}
           target="_blank"
@@ -66,7 +80,7 @@ export function ProductPage({ product }: { product: Product }) {
   const space = "pb-24 sm:pb-32";
 
   return (
-    <main className="relative">
+    <main className="relative" data-product={product.app}>
       <Nav />
 
       <header className="relative overflow-hidden px-6 pt-36 pb-16 sm:px-12 sm:pt-44 sm:pb-20 lg:px-24">
@@ -84,7 +98,7 @@ export function ProductPage({ product }: { product: Product }) {
               <h1 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">{product.headline}</h1>
               <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">{product.intro}</p>
               <div className="mt-10">
-                <Buttons product={product} />
+                <Buttons product={product} tryIt />
               </div>
             </Reveal>
             <Reveal delay={0.15} className="lg:col-span-4 lg:self-end">
@@ -98,11 +112,20 @@ export function ProductPage({ product }: { product: Product }) {
               </dl>
             </Reveal>
           </div>
-          <Reveal className="mt-16 sm:mt-20">
+          <section id="try" aria-label={`${links.name}, live preview`} className="mt-16 scroll-mt-24 sm:mt-20">
+            <LivePreview app={product.app} note={product.live} />
+          </section>
+        </div>
+      </header>
+
+      <section id="film" className={`${section} ${space}`}>
+        <div className="mx-auto max-w-6xl">
+          <Eyebrow>The film</Eyebrow>
+          <Reveal>
             <VideoMock name={links.name} {...product.video} />
           </Reveal>
         </div>
-      </header>
+      </section>
 
       <section id="features" className={`${section} ${space}`}>
         <div className="mx-auto max-w-6xl">
@@ -112,10 +135,10 @@ export function ProductPage({ product }: { product: Product }) {
               <Reveal
                 key={feature.label}
                 delay={(i % 3) * 0.06}
-                className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6"
+                className="rounded-2xl border border-foreground/10 bg-card p-6"
               >
-                <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-md border border-foreground/10 bg-background">
-                  <feature.icon className="h-4 w-4 text-foreground" />
+                <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-md bg-brand text-on-brand">
+                  <feature.icon className="h-4 w-4" />
                 </div>
                 <h3 className="font-serif text-2xl tracking-tight">{feature.label}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{feature.desc}</p>
@@ -171,7 +194,7 @@ export function ProductPage({ product }: { product: Product }) {
               </div>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="space-y-6 rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 sm:p-8">
+              <div className="space-y-6 rounded-2xl border border-foreground/10 bg-card p-6 sm:p-8">
                 <div className="font-mono text-[10px] tracking-widest text-muted uppercase">→ Good to know</div>
                 {product.notes.map((note) => (
                   <div key={note.title}>
@@ -186,7 +209,7 @@ export function ProductPage({ product }: { product: Product }) {
           <Reveal className="mt-24">
             <a
               href={sibling.page}
-              className="group flex items-center gap-4 rounded-2xl border border-foreground/10 bg-gradient-to-br from-foreground/[0.03] to-transparent p-6 transition-all hover:border-foreground/30 sm:p-8"
+              className="group flex items-center gap-4 rounded-2xl border border-foreground/10 bg-card p-6 transition-all hover:border-foreground/30 sm:p-8"
             >
               <span className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl">
                 <Image src={sibling.logo} alt="" fill sizes="44px" className="scale-[1.2] object-contain" />

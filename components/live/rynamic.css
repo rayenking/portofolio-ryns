@@ -1,0 +1,1641 @@
+/* Rynamic's island. Sizes and colours come from the app's source: Notch.swift, IslandLook.swift, HomeLooks.swift, … */
+
+.ry-desk {
+  background: linear-gradient(#cad3e4, #b9c6d8);
+  color: #19231b;
+  font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.ry-desk.dark {
+  background: linear-gradient(#323e4e, #252e3a);
+  color: #e9edf3;
+}
+.ry-menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 32px;
+  padding: 0 14px;
+  background: rgb(255 255 255 / 0.36);
+  font-size: 12.5px;
+}
+.dark .ry-menubar {
+  background: rgb(255 255 255 / 0.08);
+}
+.ry-menubar b {
+  font-weight: 650;
+}
+.ry-files-on-desk {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+.ry-deskfile {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 92px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  touch-action: none;
+  transition: transform var(--quick);
+}
+.ry-deskfile:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+.ry-deskfile.dragged {
+  z-index: 40;
+  opacity: 0.9;
+  transition: none;
+  cursor: grabbing;
+}
+.ry-dim,
+.ry-shot {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+.ry-shot {
+  z-index: 50;
+  background: #fff;
+  opacity: 0;
+  animation: ry-shot 0.5s ease-out;
+}
+@keyframes ry-shot {
+  from {
+    opacity: 0.9;
+  }
+}
+.ry-asleep {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  color: #8a8f98;
+  font-size: 13px;
+  animation: ry-in 0.4s;
+}
+
+/* the island */
+.ry-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ry-island {
+  --f06: color-mix(in srgb, var(--fg) 6%, transparent);
+  --f08: color-mix(in srgb, var(--fg) 8%, transparent);
+  --f12: color-mix(in srgb, var(--fg) 12%, transparent);
+  --f16: color-mix(in srgb, var(--fg) 16%, transparent);
+  --soft: color-mix(in srgb, var(--fg) 74%, transparent);
+  --focus: var(--accent);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  pointer-events: auto;
+  box-shadow: 0 10px 34px rgb(20 28 44 / 0.22);
+  transition:
+    width var(--morph),
+    height var(--morph),
+    border-radius var(--morph),
+    background-color 0.25s,
+    color 0.25s;
+}
+.ry-island.idle {
+  box-shadow: 0 3px 12px rgb(20 28 44 / 0.16);
+}
+.ry-body {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+}
+.ry-body > * {
+  animation: ry-in 0.24s 0.06s backwards ease-out;
+}
+@keyframes ry-in {
+  from {
+    opacity: 0;
+  }
+}
+.ry-hint {
+  position: absolute;
+  top: 44px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #101812;
+  color: #f2f0e8;
+  font-size: 12px;
+  font-weight: 600;
+  animation: ry-nudge 1.4s ease-in-out infinite alternate;
+}
+.dark .ry-hint {
+  background: #eeeae1;
+  color: #19231b;
+}
+.ry-hint::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+@keyframes ry-nudge {
+  to {
+    transform: translateY(5px);
+  }
+}
+.ry-second {
+  position: absolute;
+  left: calc(50% + 84px);
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.ry-second svg {
+  border-radius: 50% !important;
+}
+
+/* on a phone the pill is easier to hit than it looks */
+.ry-hit {
+  position: absolute;
+  top: -3px;
+  width: 210px;
+  height: 52px;
+  pointer-events: auto;
+}
+
+/* pieces */
+.ry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ry-row.center {
+  justify-content: center;
+}
+.ry-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ry-lines {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ry-island b {
+  font-weight: 650;
+}
+.ry-island .center {
+  text-align: center;
+}
+.ry-soft {
+  color: var(--soft);
+}
+.ry-red {
+  color: #ff453a;
+}
+.ry-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ry-cover:focus-visible {
+  outline-offset: -3px;
+}
+.ry-cover ~ button,
+.ry-cover ~ * button {
+  position: relative;
+}
+.ry-cover ~ :not(button) {
+  pointer-events: none;
+}
+.ry-cover ~ * button {
+  pointer-events: auto;
+}
+.ry-app {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.ry-round {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.ry-bare,
+.ry-sys {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+}
+.ry-sys {
+  width: 24px;
+  height: 26px;
+  opacity: 0.8;
+}
+.ry-chip,
+.ry-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: var(--f12);
+  font-size: 12px;
+  font-weight: 550;
+}
+.ry-clear {
+  padding: 4px 9px;
+  background: var(--f08);
+  font-size: 11px;
+  color: var(--soft);
+}
+.ry-x {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--f12);
+}
+.ry-x::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.ry-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1em;
+}
+.ry-battery > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2em;
+  height: 1.1em;
+  overflow: hidden;
+  border: 0.13em solid currentColor;
+  border-radius: 0.42em;
+}
+.ry-battery i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: currentColor;
+}
+.ry-battery .lp-icon {
+  position: relative;
+  color: var(--fg);
+}
+.ry-battery > b {
+  width: 0.16em;
+  height: 0.42em;
+  border-radius: 0 0.2em 0.2em 0;
+  background: currentColor;
+}
+.ry-ring {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.ry-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff453a;
+}
+
+/* the pill */
+.ry-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ry-pill > :not(canvas, .ry-cover) {
+  position: relative;
+}
+.ry-count {
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--f16);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.ry-time {
+  font-size: 12.5px;
+}
+.ry-mini {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--f16);
+}
+.ry-plain {
+  padding: 3px;
+}
+.ry-pulse {
+  animation: ry-pulse 0.7s infinite alternate;
+}
+@keyframes ry-pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+.ry-ringing,
+.ry-callrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 176px;
+}
+.ry-ringing > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+}
+.ry-ringing .ry-app {
+  animation: ry-ring 0.12s infinite alternate ease-in-out;
+}
+@keyframes ry-ring {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+.ry-ringing.wide {
+  width: 226px;
+  padding: 10px 0;
+  font-size: 13.5px;
+}
+.ry-ringing small {
+  font-size: 10.5px;
+  font-weight: 450;
+  color: var(--soft);
+}
+.ry-call.wide {
+  padding: 8px 0 10px;
+}
+.ry-call.wide .ry-callrow {
+  width: 210px;
+}
+.ry-callbuttons {
+  display: flex;
+  gap: 10px;
+}
+.ry-callbuttons.left {
+  margin: 7px 0 0 26px;
+}
+.ry-eyes {
+  display: inline-flex;
+  gap: 2px;
+  animation: ry-blink 3.4s infinite;
+}
+.ry-eyes i {
+  width: 6px;
+  height: 9px;
+  border-radius: 4px;
+  background: currentColor;
+}
+@keyframes ry-blink {
+  0%,
+  90%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+.ry-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+.ry-dots i {
+  width: 3.4px;
+  height: 3.4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ry-pulse 0.5s infinite alternate;
+}
+.ry-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.ry-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* a message */
+.ry-compact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+}
+.ry-compact > .ry-app,
+.ry-compact > .ry-lines,
+.ry-detail > :not(canvas) {
+  position: relative;
+}
+.ry-compact .ry-lines {
+  flex: 1;
+  gap: 2px;
+}
+.ry-compact b {
+  font-size: 13.5px;
+}
+.ry-compact p {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.ry-compact small,
+.ry-detail small {
+  font-size: 11px;
+}
+.ry-detail {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 12px 18px 14px;
+}
+.ry-detail b {
+  font-size: 14.5px;
+}
+.ry-detail > p {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.ry-field {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: var(--f12);
+  font-size: 13.5px;
+}
+.ry-island input {
+  outline: none;
+}
+.ry-island input::placeholder {
+  color: color-mix(in srgb, var(--fg) 62%, transparent);
+}
+.ry-field:focus-visible {
+  outline: 2px solid var(--accent) !important;
+}
+.ry-send,
+.ry-prompt button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+}
+.ry-send:disabled,
+.ry-prompt button:disabled {
+  opacity: 0.35;
+}
+.ry-peek {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 12px;
+  background: var(--f08);
+  animation: ry-in 0.3s;
+}
+.ry-peek .ry-lines {
+  flex: 1;
+}
+.ry-peek p,
+.ry-note p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ry-peek small {
+  color: var(--soft);
+}
+
+/* open */
+.ry-open {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ry-open > :not(canvas, .ry-fillall) {
+  position: relative;
+}
+.ry-open.flow {
+  gap: 12px;
+  padding: 12px 14px 14px;
+  pointer-events: none;
+}
+.ry-open.flow button,
+.ry-open.flow input,
+.ry-open.flow .lp-slider,
+.ry-open.flow [tabindex] {
+  pointer-events: auto;
+}
+.ry-open.tiles {
+  gap: 10px;
+  padding: 12px;
+}
+.ry-open.classic {
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+.ry-fillall {
+  position: absolute !important;
+  inset: 0;
+  cursor: ew-resize;
+}
+.ry-fillall:focus-visible {
+  border-radius: 26px;
+  outline-offset: -4px;
+}
+.ry-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ry-percent {
+  margin: 0 4px 0 2px;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.ry-name {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  padding-left: 4px;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+.ry-tabs {
+  display: flex;
+}
+.ry-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: calc(var(--tab) * 2.1);
+  height: calc(var(--tab) + 15px);
+  border-radius: 99px;
+  color: color-mix(in srgb, var(--fg) 80%, transparent);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.flow .ry-tabs button[aria-current] {
+  padding: 0 11px 0 9px;
+  background: var(--fg);
+  color: var(--bg);
+}
+.tiles .ry-tabs {
+  justify-content: space-between;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--f08);
+}
+.tiles .ry-tabs button {
+  width: 42px;
+  height: 32px;
+}
+.tiles .ry-tabs button[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.classic .ry-tabs {
+  gap: 5px;
+}
+.classic .ry-tabs button {
+  width: calc(var(--tab) * 2.35);
+  height: calc(var(--tab) * 2.25);
+  border-radius: 9px;
+}
+.classic .ry-tabs button[aria-current] {
+  background: var(--f12);
+}
+.santoryu .classic .ry-tabs button[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ry-page {
+  animation: ry-in 0.2s 0.08s backwards;
+}
+.flow > .ry-page {
+  padding: 0 4px;
+}
+.ry-level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ry-level > span {
+  position: relative;
+  pointer-events: none;
+}
+
+/* Home */
+.ry-song {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ry-song .ry-lines {
+  flex: 1;
+}
+.ry-song .ry-lines > b {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.ry-song .ry-lines > small {
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--fg) 84%, transparent);
+}
+.ry-song .ry-lines > .ry-row {
+  gap: 10px;
+  margin: 10px 0 0 -7px;
+}
+.ry-at,
+.ry-times {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ry-song.classic {
+  gap: 12px;
+  padding: 4px 0;
+}
+.ry-song.classic .ry-lines > b {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.ry-song.classic .ry-lines > small {
+  font-size: 12px;
+}
+.ry-song.classic .ry-lines > .ry-row {
+  gap: 16px;
+  margin: 2px 0 0;
+}
+.ry-times {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--soft);
+}
+.ry-line {
+  height: 14px;
+  margin: 3px 0 -5px;
+  cursor: pointer;
+}
+.ry-line::before,
+.ry-line i {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fg);
+}
+.ry-line::before {
+  opacity: 0.2;
+}
+.ry-flowtimer {
+  height: 78px;
+  gap: 10px;
+  font-size: 60px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+.ry-verse {
+  display: grid;
+  gap: 4px;
+}
+.ry-verse > p:not(.lp-arabic) {
+  font-size: 13.5px;
+}
+.ry-verse .ry-row {
+  margin-top: 6px;
+  font-size: 13.5px;
+}
+.ry-pages {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: 6px 0 -4px;
+}
+.ry-pages button {
+  padding: 7px 4px;
+}
+.ry-pages button::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--fg);
+  opacity: 0.28;
+  transition: width var(--quick);
+}
+.ry-pages button[aria-pressed="true"]::before {
+  width: 14px;
+  opacity: 0.7;
+}
+.ry-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.ry-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100px;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--f08);
+  text-align: left;
+}
+.ry-tile.song,
+.ry-tile.verse,
+.noverse .ry-tile.level:not(:nth-child(2)) {
+  grid-column: span 2;
+}
+.ry-tile.song {
+  color: #fff;
+  transition: background-color 0.4s;
+}
+.ry-tile .ry-row {
+  gap: 2px;
+}
+.ry-tile .ry-lines b {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ry-tile small,
+.ry-tile.date span {
+  font-size: 12px;
+}
+.ry-tile.date b {
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-top: auto;
+}
+.ry-tile.date small {
+  color: var(--soft);
+}
+.ry-tile.timer {
+  background: #f0a046;
+  color: #1c1206;
+}
+.ry-tile.timer .ry-between {
+  margin: -6px -8px 0;
+}
+.ry-tile .ry-lines b.big {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.ry-tile.verse {
+  padding-bottom: 4px;
+  background: #4f7a42;
+  color: #fff;
+  font-size: 13.5px;
+}
+.ry-tile.verse .lp-arabic {
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.ry-tile.level {
+  padding: 0;
+  justify-content: flex-end;
+  cursor: ns-resize;
+}
+.ry-tile.level > i {
+  position: absolute;
+  inset: auto 0 0;
+}
+.ry-tilelabel {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding: 12px;
+  font-size: 14.5px;
+}
+
+/* Alerts */
+.ry-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.ry-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px;
+  border-radius: 12px;
+}
+.ry-note:hover {
+  background: var(--f08);
+}
+.ry-note .ry-lines {
+  flex: 1;
+}
+.ry-note b {
+  font-size: 13.5px;
+}
+.ry-note p {
+  font-size: 12.5px;
+  opacity: 0.84;
+}
+.ry-note em {
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+.ry-when {
+  font-size: 11px;
+  color: var(--soft);
+}
+.ry-note .remove {
+  opacity: 0;
+}
+.ry-note:hover .remove,
+.ry-note .remove:focus-visible {
+  opacity: 1;
+}
+.ry-note:hover .ry-when {
+  display: none;
+}
+.ry-note.lead {
+  gap: 12px;
+}
+.ry-note.lead b {
+  font-size: 16.5px;
+}
+.ry-note.lead p {
+  display: -webkit-box;
+  font-size: 13.5px;
+  white-space: normal;
+  opacity: 0.94;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ry-note.lead .ry-when {
+  display: none;
+}
+.ry-act {
+  height: 29px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tiles .ry-notes,
+.classic .ry-notes {
+  gap: 8px;
+}
+.tiles .ry-note {
+  padding: 9px 12px;
+  border-radius: 18px;
+  background: var(--f08);
+}
+.tiles .ry-note.lead {
+  padding: 14px 12px;
+}
+.tiles .ry-note.lead .ry-act {
+  background: #fff;
+  color: #19231b;
+}
+.classic .ry-note {
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: var(--f06);
+}
+.tiles .ry-note.stack::after,
+.classic .ry-note.stack::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px -5px;
+  height: 5px;
+  border-radius: 0 0 7px 7px;
+  background: var(--f12);
+}
+.ry-openstack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.ry-foot {
+  padding: 4px 4px 0;
+  font-size: 12px;
+}
+.ry-foot button {
+  padding: 4px 0;
+  font-weight: 650;
+}
+.ry-empty,
+.ry-shelf.empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  min-height: 118px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+}
+.ry-empty b,
+.ry-shelf b {
+  color: var(--fg);
+  font-size: 13.5px;
+}
+
+/* Shelf, Calendar, Mirror */
+.ry-shelf {
+  padding: 10px;
+  border-radius: 14px;
+  outline: 1.5px dashed color-mix(in srgb, var(--fg) 26%, transparent);
+  outline-offset: -1.5px;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.ry-files {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ry-file {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 80px;
+  padding: 6px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  animation: ry-in 0.3s;
+}
+.ry-file .ry-x {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  background: var(--bg);
+}
+.ry-week {
+  display: grid;
+  gap: 7px;
+}
+.ry-month {
+  font-size: 15.5px;
+  color: var(--soft);
+}
+.ry-month b {
+  color: var(--fg);
+}
+.ry-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.ry-days button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 3px 0;
+}
+.ry-days small {
+  font-size: 10px;
+  color: var(--soft);
+}
+.ry-days b {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 12.5px;
+}
+.ry-days .today b {
+  background: var(--f12);
+}
+.ry-days [aria-pressed="true"] b {
+  background: #0a6fe0;
+  color: #fff;
+}
+.ry-event {
+  display: grid;
+  padding-left: 10px;
+  border-left: 3px solid var(--event);
+  font-size: 12.5px;
+}
+.ry-event small {
+  font-size: 11px;
+  color: var(--soft);
+}
+.ry-mirror {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.ry-mirror svg {
+  width: 100%;
+  height: 100%;
+}
+.ry-mirror span {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: max-content;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-size: 11.5px;
+  transform: translateX(-50%);
+}
+
+/* Code */
+.ry-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.ry-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 7px 0 8px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--f06);
+  box-shadow: inset 0 0 0 1px var(--f12);
+}
+.ry-bar > :not(canvas) {
+  position: relative;
+}
+.ry-bar .ry-lines > b {
+  font-size: 13px;
+}
+.ry-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 50%;
+}
+.ry-avatar i {
+  width: 11px;
+  height: 14px;
+  border: 3px solid currentColor;
+}
+.ry-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--soft);
+}
+.ry-context {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ry-square {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+.ry-square.on {
+  background: var(--f12);
+}
+.ry-chat {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 196px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 13px;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--f16) transparent;
+}
+.ry-chat .you {
+  justify-self: end;
+  max-width: 85%;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: var(--f12);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.ry-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--f06);
+  font-size: 12px;
+}
+.ry-tool code {
+  flex: 1;
+  color: var(--soft);
+}
+.ry-island code {
+  font-family: ui-monospace, "SF Mono", var(--font-jetbrains), monospace;
+  font-size: 11.5px;
+}
+.ry-permit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 14px;
+}
+.ry-permit b {
+  font-size: 13px;
+}
+.ry-permit button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--f12);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ry-permit .strong {
+  background: var(--fg);
+  color: var(--bg);
+}
+.ry-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 7px 0 14px;
+  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent);
+  border-radius: 15px;
+}
+.ry-prompt:focus-within {
+  border-color: var(--accent);
+}
+.ry-prompt input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  font-size: 13px;
+}
+.ry-prompt button {
+  border-radius: 10px;
+}
+.ry-model {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+/* Tools */
+.ry-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.ry-tools button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ry-tools i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+}
+.ry-tools .record i {
+  background: #d7372b;
+  color: #fff;
+}
+.ry-tools [aria-expanded="true"] i {
+  background: var(--fg);
+  color: var(--bg);
+}
+.ry-tools.tiles {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+}
+.ry-tools.tiles button {
+  grid-column: span 2;
+  align-content: space-between;
+  height: 76px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--f08);
+}
+.ry-tools.tiles button:nth-child(-n + 3),
+.ry-tools.tiles .center {
+  grid-column: span 4;
+  justify-items: start;
+}
+.ry-tools.tiles button:nth-child(n + 4):not(.center) {
+  align-content: center;
+}
+.ry-tools.tiles button:nth-child(n + 4):not(.center) span {
+  display: none;
+}
+.ry-tools.tiles i {
+  width: auto;
+  height: auto;
+  background: none;
+}
+.ry-tools.tiles .record {
+  background: #c93c30;
+  color: #fff;
+}
+.ry-tools.tiles .timer {
+  background: #f0a046;
+  color: #1c1206;
+}
+.ry-tools.tiles .timer i {
+  background: none;
+  color: inherit;
+}
+.ry-tools.classic {
+  gap: 8px;
+}
+.ry-tools.classic button {
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  font-size: 11px;
+}
+.ry-tools.classic i,
+.ry-tools.classic .record i,
+.ry-tools.classic [aria-expanded="true"] i {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+.ry-picker {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--f06);
+}
+.ry-wheels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.ry-wheel {
+  position: relative;
+}
+.ry-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 26px 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+}
+.ry-wheel > div {
+  position: relative;
+  height: 78px;
+  padding: 26px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 34%, #000 66%, transparent);
+}
+.ry-wheel span {
+  display: block;
+  height: 26px;
+  padding-right: 44px;
+  text-align: right;
+  font-size: 18px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  scroll-snap-align: center;
+  opacity: 0.4;
+  cursor: pointer;
+}
+.ry-wheel .on {
+  font-weight: 650;
+  opacity: 1;
+}
+.ry-wheel small {
+  position: absolute;
+  top: 32px;
+  right: 12px;
+  width: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.ry-presets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.ry-presets button {
+  height: 26px;
+  border-radius: 99px;
+  background: var(--f08);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ry-disc {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--f12);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ry-disc.go {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.ry-disc:disabled {
+  opacity: 0.4;
+}
+.ry-card {
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--f06);
+}
+.ry-card .ry-round:first-child {
+  color: inherit;
+}
+.ry-timername {
+  align-self: flex-end;
+  padding-bottom: 7px;
+  font-size: 15.5px;
+}
+.ry-timerbig {
+  font-size: 38px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Settings */
+.ry-settings {
+  display: grid;
+  gap: 10px;
+}
+.ry-segments {
+  display: inline-flex;
+  justify-self: start;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+.ry-segments button {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--fg) 76%, transparent);
+}
+.ry-segments [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fg) 18%, transparent);
+  color: var(--fg);
+  font-weight: 650;
+}
+.ry-group {
+  display: grid;
+  gap: 8px;
+}
+.tiles .ry-group {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--f08);
+}
+.classic .ry-group {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--f06);
+}
+.ry-group h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.classic .ry-group h4 {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.ry-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  font-size: 12.5px;
+}
+.ry-setting > span:first-child {
+  flex: 1;
+}
+.ry-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+  transition: background-color 0.2s;
+}
+.ry-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform var(--quick);
+}
+.ry-switch[aria-checked="true"] {
+  background: var(--fg);
+}
+.ry-switch[aria-checked="true"]::after {
+  background: var(--bg);
+  transform: translateX(14px);
+}
+.ry-points {
+  width: 130px;
+  height: 18px;
+  cursor: pointer;
+}
+.ry-points::before,
+.ry-points i {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fg);
+}
+.ry-points::before {
+  opacity: 0.18;
+}
+.ry-points i::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+.ry-pt {
+  width: 44px;
+  text-align: right;
+  font-size: 11.5px;
+}
+.ry-swatches {
+  display: flex;
+  gap: 10px;
+  padding: 3px;
+}
+.ry-swatches button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 35%, transparent);
+}
+.ry-swatches [aria-pressed="true"] {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.ry-themes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.ry-themes > span {
+  flex: 1;
+}
+.ry-themes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+.ry-themes [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fg) 18%, transparent);
+  font-weight: 650;
+}
+.ry-themes i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 30%, transparent);
+}
+
+@media (hover: none) {
+  .ry-note .remove {
+    opacity: 1;
+  }
+  .ry-note .ry-when {
+    display: none;
+  }
+}

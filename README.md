@@ -15,7 +15,18 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and Framer Motion.
 | Toolkit | `components/Stack.tsx` | Tech stack + marquee |
 | Contact | `components/Contact.tsx` | Email, socials, footer |
 
-[`/rynamic`](https://itsryns.cyou/rynamic) and [`/rynbar`](https://itsryns.cyou/rynbar) are pages of their own (`app/rynamic`, `app/rynbar`), laid out by `components/ProductPage.tsx` and listed under My Products in the menu.
+[`/rynamic`](https://itsryns.cyou/rynamic) and [`/rynbar`](https://itsryns.cyou/rynbar) are pages of their own (`app/rynamic`, `app/rynbar`), laid out by `components/ProductPage.tsx` and listed under My Products in the menu. Each wears the colours of its app (`data-product` in `app/globals.css`).
+
+Both have a live preview of the app to click around in (`#try`). `components/LivePreview.tsx` loads it once the visitor comes near; the code is in `components/live/`:
+
+| File | What it is |
+|---|---|
+| `rynamic.tsx`, `rynbar.tsx` | The two previews, drawn again from the apps' own sources, with made-up content. When an app changes its look, change it here too |
+| `rynbar-plan.ts` | Where everything on Rynbar's bar stands, from its `plan.rs` |
+| `rynbar-windows.tsx`, `samples.tsx` | Made-up programs, songs and the pretend agent |
+| `kit.tsx` | The scaled stage, the flowing colour, sliders |
+| `icons.ts` | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), MIT |
+| `scheherazade-new-arabic-400.woff2` | [Scheherazade New](https://software.sil.org/scheherazade/), OFL (licence beside it); only loads when a verse shows |
 
 ## Updating content
 

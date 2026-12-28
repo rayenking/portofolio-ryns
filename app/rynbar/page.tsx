@@ -17,9 +17,10 @@ export const metadata: Metadata = {
 
 const product: Product = {
   links: rynbar,
+  app: "rynbar",
   headline: (
     <>
-      A taskbar for Windows 11 that you <span className="text-muted italic">arrange yourself</span>.
+      A taskbar for Windows 11 that you <span className="text-brand italic">arrange yourself</span>.
     </>
   ),
   intro:
@@ -33,6 +34,7 @@ const product: Product = {
     { label: "Written in", value: "Rust" },
     { label: "Languages", value: "English, Indonesian" },
   ],
+  live: "Made for this page from the program’s own sizes and colours, with made-up apps, windows and chats. It is not the program itself: nothing you type or press here leaves your browser. Right click works too.",
   video: { src: "/rynbar-demo.mp4", poster: "/rynbar-demo.jpg" },
   features: [
     { icon: PanelBottom, label: "Yours to arrange", desc: "Islands, one bar from edge to edge, or a dock. Drag Start, the pill, the status and the clock to the left, the middle or the right." },

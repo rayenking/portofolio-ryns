@@ -30,12 +30,68 @@
   }
 }
 
+/* What a page may colour in its own way: cards, and the button that matters most. */
+:root {
+  --card: color-mix(in srgb, var(--foreground) 2%, transparent);
+  --brand: var(--foreground);
+  --on-brand: var(--background);
+}
+
+/*
+ * The pages of the two apps wear the colours of the app, not of the portfolio.
+ * Rynamic: the desk of its pictures, its washi and ink, and the moss of its theme (IslandColors.swift).
+ * Rynbar: the ground, the panel and the accent of its palettes (draw.rs).
+ */
+:root:has([data-product="rynamic"]) {
+  --background: #d3dbe8;
+  --foreground: #19231b;
+  --muted: #4b5661;
+  --subtle: #c3cddd;
+  --accent: #4f7a42;
+  --card: #eeeae1;
+  --brand: #446b38;
+  --on-brand: #ffffff;
+}
+:root[data-theme="dark"]:has([data-product="rynamic"]) {
+  --background: #1b232d;
+  --foreground: #f2f0e8;
+  --muted: #a4afba;
+  --subtle: #2c3644;
+  --accent: #80b96a;
+  --card: #101812;
+  --brand: #80b96a;
+  --on-brand: #101812;
+}
+:root:has([data-product="rynbar"]) {
+  --background: #eeeae1;
+  --foreground: #19231b;
+  --muted: #4c554b;
+  --subtle: #ddd8c9;
+  --accent: #4f7a42;
+  --card: #ddd8c9;
+  --brand: #4a733e;
+  --on-brand: #ffffff;
+}
+:root[data-theme="dark"]:has([data-product="rynbar"]) {
+  --background: #101812;
+  --foreground: #f2f0e8;
+  --muted: #b4bab0;
+  --subtle: #1f2d24;
+  --accent: #80b96a;
+  --card: #1f2d24;
+  --brand: #80b96a;
+  --on-brand: #101812;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-instrument);
   --font-mono: var(--font-jetbrains);
@@ -106,3 +162,26 @@ body {
 .logo-light { display: block; }
 :root[data-theme="dark"] .logo-dark { display: block; }
 :root[data-theme="dark"] .logo-light { display: none; }
+
+/* The room of a live preview until its code is there, as high as it will be (Stage in components/live/kit.tsx). */
+.live-room {
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 14px;
+}
+.live-room.rynamic {
+  height: clamp(300px, 92vw, 540px);
+  margin-bottom: 88px;
+}
+.live-room.rynbar {
+  height: clamp(420px, 130vw, 720px);
+  margin-bottom: 88px;
+}
+@media (min-width: 1100px) {
+  .live-room.rynamic {
+    height: 702px;
+  }
+}

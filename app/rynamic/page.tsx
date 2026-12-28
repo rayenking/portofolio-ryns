@@ -17,9 +17,10 @@ export const metadata: Metadata = {
 
 const product: Product = {
   links: rynamic,
+  app: "rynamic",
   headline: (
     <>
-      A Dynamic Island <span className="text-muted italic">for your Mac</span>.
+      A Dynamic Island <span className="text-brand italic">for your Mac</span>.
     </>
   ),
   intro:
@@ -32,6 +33,7 @@ const product: Product = {
     { label: "Runs on", value: "Apple Silicon and Intel" },
     { label: "Written in", value: "Swift" },
   ],
+  live: "Made for this page from the app’s own sizes and colours, with made-up songs, messages and files. It is not the app itself: nothing you type or press here leaves your browser. A few things only a Mac can do.",
   video: { src: "/rynamic-demo.mp4", poster: "/rynamic-demo.jpg" },
   features: [
     { icon: Bell, label: "Notifications", desc: "Read, open and reply without leaving what you are doing. Messages from the same person stack up like on iPhone." },
