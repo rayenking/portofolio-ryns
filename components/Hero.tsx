@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { useRef } from "react";
+import { rynamic, rynbar } from "@/lib/products";
 import { PixelGlobe } from "./PixelGlobe";
 
 export function Hero() {
@@ -154,14 +155,19 @@ function CurrentFocus() {
       <p className="text-sm leading-relaxed text-foreground/80">
         Building{" "}
         <a
-          href="https://github.com/rayenking/rynamic"
-          target="_blank"
-          rel="noopener noreferrer"
+          href={rynamic.page}
           className="pointer-events-auto underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
         >
           Rynamic
         </a>
-        {" "}— a Dynamic Island for macOS, and native Mac apps like{" "}
+        {" "}— a Dynamic Island for macOS,{" "}
+        <a
+          href={rynbar.page}
+          className="pointer-events-auto underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+        >
+          Rynbar
+        </a>
+        {" "}— a taskbar for Windows 11, and native Mac apps like{" "}
         <a
           href="https://github.com/rayenking/WhaRa"
           target="_blank"

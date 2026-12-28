@@ -25,7 +25,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://itsryns.cyou"),
   title: "Ryns — Backend Developer",
-  description: "Backend developer who also ships native apps and frontends — Rynamic, IrisX, WhaRa, DroidBeam, Nabooth.",
+  description: "Backend developer who also ships native apps and frontends — Rynamic, Rynbar, IrisX, WhaRa, DroidBeam, Nabooth.",
   openGraph: {
     title: "Ryns — Backend Developer",
     description: "Passionate programmer with 5+ years of freelance experience. Go · TS · Rust · Swift.",

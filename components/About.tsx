@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { rynamic, rynbar } from "@/lib/products";
 
 const stats = [
-  { value: "26", label: "Public repos" },
+  { value: "27", label: "Public repos" },
   { value: "3+", label: "Years building" },
   { value: "7+", label: "Languages" },
 ];
@@ -109,15 +110,19 @@ export function About() {
               <p className="text-sm leading-relaxed">
                 Shipping{" "}
                 <a
-                  href="https://github.com/rayenking/rynamic"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={rynamic.page}
                   className="font-serif italic underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
                 >
                   Rynamic
                 </a>{" "}
                 — a Dynamic Island for macOS with notifications, live
-                activities, and a built-in coding agent.
+                activities, and a built-in coding agent — and{" "}
+                <a
+                  href={rynbar.page}
+                  className="font-serif italic underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  Rynbar
+                </a>, its sibling for the Windows 11 taskbar.
               </p>
             </div>
 

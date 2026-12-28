@@ -2,8 +2,10 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Camera, Share2, Printer, Webhook, Wifi, Palette, Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Shield, Package, Layout, Bell, Bot, Music2, Smartphone, MessageSquare, Camera, Share2, Printer, Webhook, Wifi, Palette, PanelBottom, AppWindow, Feather, Download } from "lucide-react";
+import { rynamic, rynbar } from "@/lib/products";
+import { VideoMock } from "./VideoMock";
 
 type FeaturedProject = {
   num: string;
@@ -20,7 +22,10 @@ type FeaturedProject = {
   };
   stack: string[];
   features: { icon: React.ComponentType<{ className?: string }>; label: string; desc: string }[];
-  cta: { primary: { label: string; href: string }; secondary?: { label: string; href: string } };
+  /** page on this site; the card then leads there instead of to the primary link */
+  page?: string;
+  /** `download`: the link starts the download itself, so it stays in this tab */
+  cta: { primary: { label: string; href: string; download?: boolean }; secondary?: { label: string; href: string } };
   mock: "island" | "carousel" | "duo" | "video";
   shots?: { src: string; label: string }[];
   /** for mock "video"; both files live in /public */
@@ -67,11 +72,11 @@ const projects: FeaturedProject[] = [
   },
   {
     num: "02",
-    badge: "Open Source · MIT · New",
+    badge: "Open Source · macOS · MIT",
     icon: "r",
     logo: { src: "/logos/rynamic.png", className: "scale-[1.2]" },
     name: "Rynamic",
-    tagline: "Latest",
+    tagline: "Mac App",
     description:
       "A Dynamic Island for your Mac — notifications, live activities, media, quick tools, and a coding agent (OpenCode or Claude Code) in one small island at the top of the screen.",
     caseStudy: {
@@ -89,8 +94,10 @@ const projects: FeaturedProject[] = [
       { icon: Bot, label: "Coding Agent", desc: "Chat with OpenCode / Claude Code" },
       { icon: Package, label: "File Shelf", desc: "Drag in, AirDrop out" },
     ],
+    page: rynamic.page,
     cta: {
-      primary: { label: "View on GitHub", href: "https://github.com/rayenking/rynamic" },
+      primary: { label: "Download for Mac", href: rynamic.download, download: true },
+      secondary: { label: "View on GitHub", href: rynamic.repo },
     },
     mock: "video",
     video: { src: "/rynamic-demo.mp4", poster: "/rynamic-demo.jpg" },
@@ -98,6 +105,39 @@ const projects: FeaturedProject[] = [
   },
   {
     num: "03",
+    badge: "Open Source · Windows 11 · New",
+    icon: "r",
+    logo: { src: rynbar.logo, className: "scale-[1.2]" },
+    name: "Rynbar",
+    tagline: "Latest",
+    description:
+      "A taskbar for Windows 11 that you arrange yourself: islands, one bar, or a dock, with a pill in it that shows what your coding agent is doing and what is playing.",
+    caseStudy: {
+      heading: (
+        <>
+          Rynamic&apos;s sibling, <span className="italic">for Windows</span>.
+        </>
+      ),
+      body: "Rynbar brings the look of Rynamic to the Windows taskbar. Drag every part to where you want it, allow or deny what Claude Code, OpenCode, or Antigravity CLI asks for, and open its own Start, quick panel, Alt+Tab, and clipboard history. Native Rust, one small file with no browser inside, MIT licensed.",
+    },
+    stack: ["Rust", "Win32", "WinRT", "Direct2D", "OpenCode", "Claude Code"],
+    features: [
+      { icon: PanelBottom, label: "Yours to Arrange", desc: "Islands, one bar, or a dock" },
+      { icon: Bot, label: "Coding Agent", desc: "Allow or deny right from the bar" },
+      { icon: AppWindow, label: "Start, Alt+Tab, Win+V", desc: "Live previews, search, 40 last copies" },
+      { icon: Feather, label: "Light", desc: "One native file, no browser inside" },
+    ],
+    page: rynbar.page,
+    cta: {
+      primary: { label: "Download for Windows", href: rynbar.download, download: true },
+      secondary: { label: "View on GitHub", href: rynbar.repo },
+    },
+    mock: "video",
+    video: { src: "/rynbar-demo.mp4", poster: "/rynbar-demo.jpg" },
+    tint: "from-orange-500/10 to-amber-500/10",
+  },
+  {
+    num: "04",
     badge: "Open Source · Self-hosted",
     icon: "d",
     logo: { src: "/logos/droidbeam.png", className: "scale-[1.2]" },
@@ -132,7 +172,7 @@ const projects: FeaturedProject[] = [
     tint: "from-teal-500/10 to-emerald-500/10",
   },
   {
-    num: "04",
+    num: "05",
     badge: "Open Source · macOS",
     icon: "w",
     name: "WhaRa",
@@ -211,9 +251,8 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
         className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
       >
         <a
-          href={project.cta.primary.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={project.page ?? project.cta.primary.href}
+          {...(project.page ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           className="group relative block overflow-hidden rounded-2xl border border-foreground/10 bg-gradient-to-br from-foreground/[0.03] to-transparent p-8 transition-all hover:border-foreground/30 sm:p-12"
         >
           <div className={`absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${project.tint} blur-3xl transition-opacity group-hover:opacity-60`} />
@@ -316,12 +355,15 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
           <div className="flex flex-col gap-3 pt-4 sm:flex-row">
             <a
               href={project.cta.primary.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(project.cta.primary.download ? {} : { target: "_blank", rel: "noopener noreferrer" })}
               className="group inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-5 py-3 text-sm text-background transition-colors hover:bg-foreground/90"
             >
               {project.cta.primary.label}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {project.cta.primary.download ? (
+                <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              ) : (
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              )}
             </a>
             {project.cta.secondary && (
               <a
@@ -334,94 +376,17 @@ function FeaturedRow({ project, reversed }: { project: FeaturedProject; reversed
               </a>
             )}
           </div>
+          {project.page && (
+            <a
+              href={project.page}
+              className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+            >
+              More about {project.name}
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          )}
         </div>
       </motion.div>
-    </div>
-  );
-}
-
-/** Plays on its own, muted, while it is on screen. Sound only when the visitor asks for it. */
-function VideoMock({ name, src, poster }: { name: string; src: string; poster: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  /** the visitor paused it (or prefers less motion), so scrolling must not start it again */
-  const held = useRef(false);
-  const [source, setSource] = useState(src);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    held.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-        else if (!held.current) video.play().catch(() => {});
-      },
-      { threshold: 0.35 },
-    );
-    seen.observe(video);
-    return () => seen.disconnect();
-  }, [source]);
-
-  /** the card is a link, so a press on a control must stay here */
-  const press = (act: (video: HTMLVideoElement) => void) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (ref.current) act(ref.current);
-  };
-
-  const togglePlay = press((video) => {
-    held.current = !video.paused;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
-  });
-
-  const toggleSound = press((video) => {
-    video.muted = !video.muted;
-    if (video.muted) return;
-    held.current = false;
-    video.currentTime = 0;
-    video.play().catch(() => {});
-  });
-
-  /** Safari refuses video from hosts that don't send it in ranges; a whole copy always plays */
-  const loadWhole = async () => {
-    if (source !== src) return;
-    const res = await fetch(src).catch(() => null);
-    if (res?.ok) setSource(URL.createObjectURL(await res.blob()));
-  };
-
-  const control =
-    "inline-flex h-8 items-center gap-1.5 rounded-full bg-black/70 px-3 font-mono text-[10px] tracking-wider text-white uppercase backdrop-blur transition-colors hover:bg-black/90";
-
-  return (
-    <div className="relative aspect-video overflow-hidden rounded-xl border border-foreground/10 bg-stone-950">
-      <video
-        ref={ref}
-        src={source}
-        poster={poster}
-        aria-label={`${name} demo video`}
-        muted
-        loop
-        playsInline
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-        onError={loadWhole}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      {/* on top, since the film's own words sit at the bottom */}
-      <div className="absolute top-2 right-2 z-10 flex gap-1.5 sm:top-3 sm:right-3">
-        <button type="button" onClick={togglePlay} aria-label={playing ? "Pause video" : "Play video"} className={control}>
-          {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-        </button>
-        <button type="button" onClick={toggleSound} aria-label={muted ? "Turn sound on" : "Turn sound off"} className={control}>
-          {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
-          {muted ? "Sound" : "Mute"}
-        </button>
-      </div>
     </div>
   );
 }

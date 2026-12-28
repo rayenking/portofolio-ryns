@@ -94,7 +94,7 @@ const langColors: Record<string, string> = {
   PowerShell: "bg-sky-500",
 };
 
-const PUBLIC_REPOS = 26;
+const PUBLIC_REPOS = 27;
 
 export function Projects() {
   return (
@@ -145,7 +145,7 @@ export function Projects() {
           className="mt-12 flex items-center justify-between border-t border-foreground/10 pt-8"
         >
           <p className="text-xs text-muted">
-            + {PUBLIC_REPOS - projects.length - 4} more public repos on GitHub
+            + {PUBLIC_REPOS - projects.length - 5} more public repos on GitHub
           </p>
           <a
             href="https://github.com/rayenking"
