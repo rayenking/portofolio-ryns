@@ -62,7 +62,8 @@ function Buttons({ product }: { product: Product }) {
 
 export function ProductPage({ product }: { product: Product }) {
   const { links, sibling } = product;
-  const section = "relative scroll-mt-20 border-t border-foreground/10 px-6 py-24 sm:px-12 sm:py-32 lg:px-24";
+  const section = "relative scroll-mt-20 border-t border-foreground/10 px-6 pt-24 sm:px-12 sm:pt-32 lg:px-24";
+  const space = "pb-24 sm:pb-32";
 
   return (
     <main className="relative">
@@ -103,7 +104,7 @@ export function ProductPage({ product }: { product: Product }) {
         </div>
       </header>
 
-      <section id="features" className={section}>
+      <section id="features" className={`${section} ${space}`}>
         <div className="mx-auto max-w-6xl">
           <Eyebrow>What it does</Eyebrow>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,7 +125,7 @@ export function ProductPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      <section id="look" className={section}>
+      <section id="look" className={`${section} ${space}`}>
         <div className="mx-auto max-w-6xl">
           <Eyebrow>A closer look</Eyebrow>
           <div className="space-y-20 sm:space-y-28">
@@ -149,7 +150,7 @@ export function ProductPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      <section id="install" className={section}>
+      <section id="install" className={`${section} pb-12`}>
         <div className="mx-auto max-w-6xl">
           <Eyebrow>Install</Eyebrow>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
