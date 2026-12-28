@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./live.css";
 import "./rynbar.css";
-import { clamp, cx, Equalizer, Icon, mmss, Slider, springs, Stage, useEvery, useLater, useNow, usePageDark, useStage, Wash, type Flow, type Work } from "./kit";
+import { clamp, cx, Equalizer, Icon, mmss, Slider, springs, Stage, useEscape, useEvery, useLater, useNow, usePageDark, useStage, Wash, type Flow, type Work } from "./kit";
 import type { IconName } from "./icons";
 import { markPath } from "./mark";
 import { arrange, dropAt, pieceNames, presets, put, type Form, type Piece, type Plan, type Rect } from "./rynbar-plan";
@@ -885,6 +885,8 @@ function Desk({ bar: b, dark }: { bar: Bar; dark: boolean }) {
   const w = Math.min(560, width - 32);
   const shown = b.windows.filter((x) => !x.down);
 
+  useEscape(!!(b.panel || b.menu || b.arranging || b.settings), () => (b.panel || b.menu || b.arranging ? b.arrangeNow(false) : b.setSettings(false)), ".rb-cover");
+
   // a press beside a panel closes it
   useEffect(() => {
     const press = (e: PointerEvent) => {
@@ -901,15 +903,7 @@ function Desk({ bar: b, dark }: { bar: Bar; dark: boolean }) {
   });
 
   return (
-    <div
-      className="rb-all-of-it"
-      onKeyDown={(e) => {
-        if (e.key !== "Escape" || !(b.panel || b.menu || b.arranging || b.settings)) return;
-        e.stopPropagation();
-        if (b.panel || b.menu || b.arranging) b.arrangeNow(false);
-        else b.setSettings(false);
-      }}
-    >
+    <div className="rb-all-of-it">
       <svg className="rb-wallpaper" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax slice" aria-hidden>
         <circle className="sun" cx="880" cy="250" r="84" />
         <path className="far" d="M0 430C160 330 300 340 460 420S760 520 900 430 1120 360 1200 400V720H0Z" />

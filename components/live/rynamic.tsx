@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./live.css";
 import "./rynamic.css";
-import { clamp, cx, Equalizer, Icon, mmss, Slider, springs, Stage, useEvery, useLater, useNow, usePageDark, useSize, useStage, Wash, type Flow, type Work } from "./kit";
+import { clamp, cx, Equalizer, Icon, mmss, Slider, springs, Stage, useEscape, useEvery, useLater, useNow, usePageDark, useSize, useStage, Wash, type Flow, type Work } from "./kit";
 import type { IconName } from "./icons";
 import { markPath } from "./mark";
 import { Arabic, Cover, songs, useAgent, usePlayer, useVerses, type ChatLine, type Player, type Verses } from "./samples";
@@ -1295,6 +1295,8 @@ function IslandShape(p: Parts) {
     return () => document.removeEventListener("pointerdown", outside);
   });
 
+  useEscape(!idle, s.close, ".ry-cover");
+
   /** a question or a call shows its buttons first where there is no pointer to rest on it */
   const press = () => (["ask", "ring", "call"].includes(pill.id) && !s.hover ? s.setHover(true) : s.open(pill.press === "code" ? "code" : undefined));
   const second = s.look === "tiles" && idle && !s.flash && !s.hud && s.call?.state !== "incoming" && secondOf(p);
@@ -1317,11 +1319,6 @@ function IslandShape(p: Parts) {
         }
         onPointerEnter={() => s.setHover(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && s.setHover(false)}
-        onKeyDown={(e) => {
-          if (e.key !== "Escape" || idle) return;
-          e.stopPropagation();
-          s.close();
-        }}
       >
         <div ref={body} className="ry-body" style={{ width: idle ? undefined : wide }}>
           {idle ? (

@@ -132,6 +132,30 @@ export function useEvery(ms: number, on: boolean, act: () => void) {
   }, [ms, on, seen]);
 }
 
+/**
+ * Esc closes what is `on`, also when the pressed button is gone and nothing has the focus any more,
+ * but not while the visitor is elsewhere on the page. The focus then goes back to `home`.
+ */
+export function useEscape(on: boolean, act: () => void, home: string) {
+  const latest = useRef(act);
+  useEffect(() => {
+    latest.current = act;
+  });
+  useEffect(() => {
+    if (!on) return;
+    const press = (e: KeyboardEvent) => {
+      const at = document.activeElement;
+      if (e.key !== "Escape" || (at && at !== document.body && !at.closest(".lp-frame"))) return;
+      latest.current();
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) document.querySelector<HTMLElement>(home)?.focus({ preventScroll: true });
+      });
+    };
+    document.addEventListener("keydown", press);
+    return () => document.removeEventListener("keydown", press);
+  }, [on, home]);
+}
+
 /** The time of the visitor, renewed every ten seconds. */
 export function useNow() {
   const [now, setNow] = useState(() => new Date());
