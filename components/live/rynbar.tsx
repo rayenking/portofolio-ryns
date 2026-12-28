@@ -863,9 +863,12 @@ function Settings({ bar: b }: Parts) {
           </>
         )}
         {page === "Quran" && (
-          <div className="rb-parts">
-            <div><span>Quran in the panel<small>Off until you switch it on. In the program, until then nothing is loaded or asked for.</small></span><button type="button" role="switch" aria-checked={b.quran} aria-label="Quran in the panel" className="rb-switchbutton" onClick={() => b.setQuran(!b.quran)} /></div>
-          </div>
+          <>
+            <h4>Quran</h4>
+            <div className="rb-parts">
+              <div><span>Quran in the panel<small>Off until you switch it on. In the program, until then nothing is loaded or asked for.</small></span><button type="button" role="switch" aria-checked={b.quran} aria-label="Quran in the panel" className="rb-switchbutton" onClick={() => b.setQuran(!b.quran)} /></div>
+            </div>
+          </>
         )}
       </div>
     </section>
